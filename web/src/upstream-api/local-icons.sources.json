@@ -1,0 +1,150 @@
+{
+  "retrieved_at": "2026-10-08",
+  "source": "https://api.iconify.design",
+  "collections": {
+    "material-symbols": {
+      "name": "Material Symbols",
+      "author": {
+        "name": "Google",
+        "url": "https://github.com/google/material-design-icons"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/google/material-design-icons/blob/master/LICENSE"
+      }
+    },
+    "mdi": {
+      "name": "Material Design Icons",
+      "author": {
+        "name": "Pictogrammers",
+        "url": "https://github.com/Templarian/MaterialDesign"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE"
+      }
+    },
+    "solar": {
+      "name": "Solar",
+      "author": {
+        "name": "480 Design",
+        "url": "https://www.figma.com/community/file/1166831539721848736"
+      },
+      "license": {
+        "title": "CC BY 4.0",
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "tabler": {
+      "name": "Tabler Icons",
+      "author": {
+        "name": "Pawe\u0142 Kuna",
+        "url": "https://github.com/tabler/tabler-icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE"
+      }
+    },
+    "mingcute": {
+      "name": "MingCute Icon",
+      "author": {
+        "name": "MingCute Design",
+        "url": "https://github.com/Richard9394/MingCute"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/Richard9394/MingCute/blob/main/LICENSE"
+      }
+    },
+    "iconoir": {
+      "name": "Iconoir",
+      "author": {
+        "name": "Luca Burgio",
+        "url": "https://github.com/iconoir-icons/iconoir"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE"
+      }
+    },
+    "uil": {
+      "name": "Unicons",
+      "author": {
+        "name": "Iconscout",
+        "url": "https://github.com/Iconscout/unicons"
+      },
+      "license": {
+        "title": "Apache 2.0",
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/Iconscout/unicons/blob/master/LICENSE"
+      }
+    },
+    "hugeicons": {
+      "name": "Huge Icons",
+      "author": {
+        "name": "Hugeicons",
+        "url": "https://icon-sets.iconify.design/icon-sets/hugeicons/"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT"
+      }
+    },
+    "ph": {
+      "name": "Phosphor",
+      "author": {
+        "name": "Phosphor Icons",
+        "url": "https://github.com/phosphor-icons/core"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/phosphor-icons/core/blob/main/LICENSE"
+      }
+    },
+    "radix-icons": {
+      "name": "Radix Icons",
+      "author": {
+        "name": "WorkOS",
+        "url": "https://github.com/radix-ui/icons"
+      },
+      "license": {
+        "title": "MIT",
+        "spdx": "MIT",
+        "url": "https://github.com/radix-ui/icons/blob/master/LICENSE"
+      }
+    },
+    "simple-icons": {
+      "name": "Simple Icons",
+      "author": {
+        "name": "Simple Icons Collaborators",
+        "url": "https://github.com/simple-icons/simple-icons"
+      },
+      "license": {
+        "title": "CC0 1.0",
+        "spdx": "CC0-1.0",
+        "url": "https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md"
+      }
+    }
+  },
+  "aliases_for_unavailable_upstream_names": {
+    "simple-icons:mcp": "simple-icons:modelcontextprotocol",
+    "solar:tags-bold": "solar:tag-bold",
+    "mdi:toolbar": "mdi:dock-top",
+    "mingcute:dot-fill": "mingcute:round-fill",
+    "mingcute:vector-line": "mingcute:vector-bezier-line"
+  },
+  "unresolved_dormant_names": [
+    "cryptocurrency:cb",
+    "logos:line",
+    "logos:custom-icon"
+  ],
+  "svg_sha256": "b38031bfff9fa31dabfa3bc46a5d46a89c09e23b3d03762eee1eb0b7447dacf7"
+}

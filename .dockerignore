@@ -1,0 +1,12 @@
+target
+.git
+.github
+.env
+.env.*
+!.env.example
+*.log
+coverage
+.idea
+.vscode
+web/node_modules
+web/dist

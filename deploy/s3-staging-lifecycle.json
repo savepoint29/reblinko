@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    {
+      "ID": "blinko-staged-upload-cleanup",
+      "Status": "Enabled",
+      "Filter": { "Prefix": ".blinko-staging/" },
+      "Expiration": { "Days": 7 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+    }
+  ]
+}

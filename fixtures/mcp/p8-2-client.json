@@ -1,0 +1,49 @@
+{
+  "frozen_version": "1.8.8",
+  "frozen_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "sources": [
+    "server/routers/mcpServers.ts",
+    "prisma/schema.prisma"
+  ],
+  "observed_legacy": {
+    "ownership": "global administrator configuration",
+    "transports": [
+      "stdio",
+      "sse",
+      "streamable-http"
+    ],
+    "fields": [
+      "id",
+      "name",
+      "description",
+      "type",
+      "command",
+      "args",
+      "url",
+      "env",
+      "headers",
+      "isEnabled"
+    ]
+  },
+  "intentional_changes": [
+    "per-account ownership; explicit superadmin one-time claim of supported legacy rows",
+    "operator exact-origin allowlist and address checks; no redirects/URL credentials/query/fragment",
+    "Streamable HTTP JSON/bounded SSE responses; no stdio or old SSE transport",
+    "Bearer credential only, write-only retention/clear and safe result/error redaction",
+    "explicit approval for every manual/AI tool; bounded portable loop and no automatic writes retry",
+    "cancellation drops owned HTTP I/O; unknown remote write outcome recorded",
+    "unsupported legacy transports/headers preserved with a skip report"
+  ],
+  "deferred": [
+    "stdio",
+    "old SSE transport",
+    "arbitrary headers",
+    "general HTTP scoped-token support",
+    "all legacy client-manager behavior parity"
+  ],
+  "verification": [
+    "official MCP SDK 1.17.5 real HTTP/SSE fixture",
+    "scripts/p8-client-acceptance.py",
+    "web/e2e/p8.spec.ts"
+  ]
+}

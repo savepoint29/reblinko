@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "source_behavior": "Blinko 1.8.8",
+  "password_kdf": {
+    "format": "pbkdf2:<salt_hex>:<derived_key_hex>",
+    "digest": "sha512",
+    "iterations": 1000,
+    "salt_bytes": 16,
+    "derived_key_bytes": 64
+  },
+  "deterministic_vector": {
+    "password": "blinko-rust-p0",
+    "salt_hex": "00112233445566778899aabbccddeeff",
+    "derived_key_hex": "88a81166e02b4a9bb3c1b0c9b79a0a54451137629aad9356f4ce96660d1d4aa5713aa2edf657ca99267c91be9345949f6aa35176c50e50d74ca28909b5b1cd2c",
+    "encoded": "pbkdf2:00112233445566778899aabbccddeeff:88a81166e02b4a9bb3c1b0c9b79a0a54451137629aad9356f4ce96660d1d4aa5713aa2edf657ca99267c91be9345949f6aa35176c50e50d74ca28909b5b1cd2c"
+  },
+  "jwt": {
+    "session": {
+      "algorithm": "HS256",
+      "ttl_seconds": 2592000,
+      "claims": [
+        "sub",
+        "name",
+        "role",
+        "twoFactorVerified",
+        "exp",
+        "iat"
+      ]
+    },
+    "api_token": {
+      "algorithm": "HS256/default jsonwebtoken signing",
+      "ttl_seconds": 3153600000,
+      "claims": [
+        "sub",
+        "name",
+        "role",
+        "permissions",
+        "exp",
+        "iat"
+      ]
+    },
+    "secret_source": [
+      "JWT_SECRET environment variable unless absent/default",
+      "config table key JWT_SECRET",
+      "generated random 32-byte base64 secret when missing"
+    ]
+  },
+  "request_token_sources": [
+    "Authorization: Bearer <token>",
+    "query parameter token"
+  ],
+  "permission_rule": "If permissions is an array, authProcedure allows the call when the tRPC path includes at least one permission string.",
+  "sanitization": "This fixture contains only synthetic values."
+}

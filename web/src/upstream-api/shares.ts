@@ -1,0 +1,15 @@
+import {nativeClient} from './client';
+import {toComment,toTag} from './conversions';
+import type {PublicShareCard} from '../generated';
+let requestVersion=0;
+let attachmentIds=new Map<string,number>();
+export function publicAttachmentId(path:string){return attachmentIds.get(path);}
+let context:{share_key:string,password?:string,ticket?:string}|undefined;
+export function publicShareContext(){return context;}
+export function clearPublicShareContext(){requestVersion++;context=undefined;attachmentIds.clear();if(typeof window!=='undefined')window.dispatchEvent(new Event('blinko-share-changed'));}
+function project(n:PublicShareCard){return {id:n.id,type:n.note_type,content:n.content,isShare:true,isTop:n.is_top,isArchived:false,isRecycle:false,isReviewed:false,createdAt:new Date(n.created_at_millis),updatedAt:new Date(n.updated_at_millis),shareEncryptedUrl:n.share_key,account:n.account,accountId:n.account?.id,metadata:null,sortOrder:0,tags:n.tags.map(t=>({tag:toTag(t),tagId:t.id})),attachments:n.attachments.map(a=>({id:a.id,name:a.name,path:a.path,size:Number(a.size),type:a.attachment_type,sortOrder:a.sort_order,createdAt:new Date(a.created_at_millis),updatedAt:new Date(a.updated_at_millis)})),references:n.references.map(r=>({toNoteId:r.note_id,toNote:{id:r.note_id,content:r.content}})),referencedBy:n.referenced_by.map(r=>({fromNoteId:r.note_id,fromNote:{id:r.note_id,content:r.content}})),_count:{comments:n.comment_count,histories:n.history_count}};}
+export async function publicDetail(i:{shareEncryptedUrl:string,password?:string}){const prior=context;const version=++requestVersion;context=undefined;attachmentIds.clear();const c={share_key:i.shareEncryptedUrl,password:i.password,ticket:prior?.share_key===i.shareEncryptedUrl && prior.password===i.password?prior.ticket:undefined};const d=await nativeClient().getPublicShareProduct(c);if(d.data && version===requestVersion){context={...c,ticket:d.ticket??undefined};attachmentIds=new Map(d.data.attachments.flatMap(a=>[a.path,...(a.alias_paths??[]),`/api/v2/resources/${a.id}/content`].map(path=>[path,a.id] as [string,number])));if(typeof window!=='undefined')window.dispatchEvent(new Event('blinko-share-changed'));}return {hasPassword:d.has_password,error:d.error,data:d.data?project(d.data):null};}
+export async function publicList(i:{page?:number,size?:number,searchText?:string}={}){return (await nativeClient().listPublicShareProducts({page:i.page,size:i.size,search_text:i.searchText})).map(project);}
+export async function publicComments(){if(!context)throw new Error('Open a valid share first');const r=await nativeClient().listPublicShareComments(context);return {total:r.total,items:r.items.map(toComment)};}
+export async function guestComment(i:{content:string,guestName?:string,parentId?:number}){if(!context)throw new Error('Open a valid share first');await nativeClient().createPublicGuestComment({...context,content:i.content,guest_name:i.guestName??'void-anon',parent_id:i.parentId});}
+export async function publicResourceBlob(id:number){if(!context)throw new Error('Open a valid share first');return nativeClient().getPublicShareResourceContent(id,context);}

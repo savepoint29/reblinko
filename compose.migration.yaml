@@ -1,0 +1,89 @@
+# Optional migration and acceptance harness.
+#
+# Nothing here is part of the normal runtime: every service sits behind the
+# `p10` profile, so `docker compose up -d` ignores this file entirely. Use it
+# only when migrating a legacy instance or rehearsing a backup/restore:
+#
+#   docker compose -f compose.yaml -f compose.migration.yaml --profile p10 \
+#     run --rm --no-deps p10-tool ./bin/migrate-blinko audit before.json
+#
+# Host paths are relative to this file and expect a sibling `.migration`
+# directory holding the archives, the audit output and `migrate-blinko`.
+# Credentials are never stored here: `restore-profiles.env` is supplied by the
+# operator when a restore needs dedicated empty destination buckets.
+services:
+  # Isolated restore of a backup archive. Every source storage profile in the
+  # archive must map to a different, empty destination.
+  p10-restore-run:
+    image: ${BLINKO_IMAGE:-reblinko:latest}
+    profiles: ["p10"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      # Supplied by the operator only when a restore runs.
+      - path: ../.migration/restore-profiles.env
+        required: false
+    environment:
+      BLINKO_DATABASE_URL: postgresql://${POSTGRES_USER:-blinko}:${POSTGRES_PASSWORD}@postgres:5432/blinko_p10_restore
+      BLINKO_BIND: 0.0.0.0:3000
+      BLINKO_STORAGE_ROOT: /data/blinko/files
+      BLINKO_OPERATIONS_ROOT: /data/blinko/operations
+      BLINKO_LOG: ${BLINKO_LOG:-blinko=info}
+    volumes:
+      - ../.migration:/migration
+      - blinko_restore_files:/data/blinko/files
+      - blinko_restore_operations:/data/blinko/operations
+    entrypoint: ["blinko-native", "restore", "/migration/backup.zip"]
+
+  # PostgreSQL 18 client used to read a legacy custom-format archive, which
+  # PostgreSQL 14 restore clients reject, and to write it into this project.
+  p10-restore:
+    image: postgres:18
+    profiles: ["p10"]
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-blinko}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: postgres
+    volumes:
+      - ../.migration:/migration
+    command: ["sleep", "infinity"]
+
+  # Runs the repository's migrate-blinko binary against the isolated copy.
+  p10-tool:
+    image: debian:bookworm-slim
+    profiles: ["p10"]
+    working_dir: /migration
+    volumes:
+      - ../.migration:/migration
+    environment:
+      BLINKO_MIGRATION_SOURCE_DATABASE_URL: postgresql://${POSTGRES_USER:-blinko}:${POSTGRES_PASSWORD}@postgres:5432/blinko_p10_source_snapshot
+      BLINKO_MIGRATION_TARGET_DATABASE_URL: postgresql://${POSTGRES_USER:-blinko}:${POSTGRES_PASSWORD}@postgres:5432/blinko_p10_copy_acceptance
+      BLINKO_MIGRATION_LOCAL_ROOT: /migration/files
+    command: ["sleep", "infinity"]
+
+  # Restored copy served on 3003: its `legacy` profile is rebound to the copy
+  # bucket, so any image shown here is read from the restored destination.
+  p10-restored-app:
+    image: ${BLINKO_IMAGE:-reblinko:latest}
+    profiles: ["p10"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      BLINKO_DATABASE_URL: postgresql://${POSTGRES_USER:-blinko}:${POSTGRES_PASSWORD}@postgres:5432/blinko_p10_restore
+      BLINKO_BIND: 0.0.0.0:3000
+      BLINKO_STORAGE_ROOT: /data/blinko/files
+      BLINKO_OPERATIONS_ROOT: /data/blinko/operations
+      BLINKO_LOG: ${BLINKO_LOG:-blinko=info}
+    ports:
+      - "127.0.0.1:3003:3000"
+    volumes:
+      - blinko_restore_files:/data/blinko/files
+      - blinko_restore_operations:/data/blinko/operations
+
+volumes:
+  blinko_restore_files:
+  blinko_restore_operations:

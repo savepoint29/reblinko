@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "source_behavior": "Blinko 1.8.8",
+  "upstream_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "notes_schema": {
+    "type_default": 0,
+    "content_default": "",
+    "state_defaults": {
+      "isArchived": false,
+      "isRecycle": false,
+      "isShare": false,
+      "isTop": false,
+      "isReviewed": false
+    },
+    "sortOrder_default": 0
+  },
+  "upsert_type_sentinel": {
+    "input_default": -1,
+    "create": {
+      "behavior": "persist_input_value",
+      "default_effect": "a legacy upsert create with omitted type persists -1"
+    },
+    "update": {
+      "minus_one_behavior": "omit_type_update",
+      "equivalent_native_core": "NotePatch.note_type = None"
+    }
+  },
+  "list_type_sentinel": {
+    "input_default": -1,
+    "minus_one_behavior": "omit_type_filter",
+    "equivalent_native_core": "NoteListQuery.note_type = None"
+  },
+  "history": {
+    "trigger": "content_supplied_and_changed",
+    "stored_content": "previous note content",
+    "first_version": 1,
+    "version_rule": "max(existing version) + 1",
+    "metadata_keys": [
+      "type",
+      "isArchived",
+      "isTop",
+      "isShare",
+      "isRecycle"
+    ],
+    "accountId": "request account id",
+    "delete_behavior": "cascade with note deletion"
+  },
+  "list_order": [
+    "isTop DESC",
+    "sortOrder ASC",
+    "updatedAt or createdAt"
+  ],
+  "recycle_rule": "when isRecycle=true, archive filtering is not applied",
+  "native_core_policy": {
+    "default_new_note_type": 0,
+    "sentinel_policy": "legacy -1 translation belongs in blinko-compat rather than blinko-core",
+    "reason": "keep native domain inputs explicit while preserving legacy behavior at the compatibility boundary"
+  },
+  "sanitization": "Static source-derived compatibility contract; contains no user data."
+}

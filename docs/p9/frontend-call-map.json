@@ -1,0 +1,2496 @@
+{
+  "scope": "Source call inventory, including preserved dormant modules and rollback shell. Typed facade targets require capability/reachability review; counts do not prove enabled-page parity. Dynamic transport and historical clients require review",
+  "baseline": "p0/frontend-call-map.json (immutable upstream inventory)",
+  "calls": [
+    {
+      "file": "web/src/App.tsx",
+      "line": 84,
+      "kind": "native-client",
+      "target": "initializeSetup"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 85,
+      "kind": "native-client",
+      "target": "login"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 245,
+      "kind": "native-client",
+      "target": "getSetupStatus"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 255,
+      "kind": "native-client",
+      "target": "setToken"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 257,
+      "kind": "native-client",
+      "target": "getProfile"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 263,
+      "kind": "native-client",
+      "target": "setToken"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 371,
+      "kind": "native-client",
+      "target": "deleteNote"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 372,
+      "kind": "native-client",
+      "target": "trashNote"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 401,
+      "kind": "native-client",
+      "target": "deleteNote"
+    },
+    {
+      "file": "web/src/App.tsx",
+      "line": 600,
+      "kind": "native-client",
+      "target": "getNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 82,
+      "kind": "native-client",
+      "target": "setToken"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 101,
+      "kind": "native-client",
+      "target": "listNotes"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 105,
+      "kind": "native-client",
+      "target": "listNoteCards"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 117,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 123,
+      "kind": "native-client",
+      "target": "listTags"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 124,
+      "kind": "native-client",
+      "target": "updateTagIcon"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 125,
+      "kind": "native-client",
+      "target": "getTagFullName"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 126,
+      "kind": "native-client",
+      "target": "renameTag"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 127,
+      "kind": "native-client",
+      "target": "deleteTag"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 128,
+      "kind": "native-client",
+      "target": "deleteTagWithNotes"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 129,
+      "kind": "native-client",
+      "target": "updateTagOrder"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 130,
+      "kind": "native-client",
+      "target": "listComments"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 131,
+      "kind": "native-client",
+      "target": "createComment"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 132,
+      "kind": "native-client",
+      "target": "getNoteDetail"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 133,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 134,
+      "kind": "native-client",
+      "target": "shareNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 135,
+      "kind": "native-client",
+      "target": "shareNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 138,
+      "kind": "native-client",
+      "target": "listNoteAttachments"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 142,
+      "kind": "native-client",
+      "target": "getPublicShare"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 151,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 155,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 159,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 165,
+      "kind": "native-client",
+      "target": "listNotes"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 178,
+      "kind": "native-client",
+      "target": "listResourceBrowser"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 187,
+      "kind": "native-client",
+      "target": "uploadResource"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 216,
+      "kind": "native-client",
+      "target": "createNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 217,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/api.ts",
+      "line": 222,
+      "kind": "native-client",
+      "target": "deleteResource"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 16,
+      "kind": "native-client",
+      "target": "answerRag"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 34,
+      "kind": "native-client",
+      "target": "getRagConfig"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 34,
+      "kind": "native-client",
+      "target": "getRagStatus"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 40,
+      "kind": "native-client",
+      "target": "getRagStatus"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 50,
+      "kind": "native-client",
+      "target": "updateRagConfig"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 52,
+      "kind": "native-client",
+      "target": "rebuildRag"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 53,
+      "kind": "native-client",
+      "target": "resumeRag"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 54,
+      "kind": "native-client",
+      "target": "cancelRag"
+    },
+    {
+      "file": "web/src/components/AI/Rag.tsx",
+      "line": 55,
+      "kind": "native-client",
+      "target": "getRagStatus"
+    },
+    {
+      "file": "web/src/components/AI/Settings.tsx",
+      "line": 27,
+      "kind": "native-client",
+      "target": "getAiConfig"
+    },
+    {
+      "file": "web/src/components/AI/Settings.tsx",
+      "line": 39,
+      "kind": "native-client",
+      "target": "updateAiConfig"
+    },
+    {
+      "file": "web/src/components/AI/Settings.tsx",
+      "line": 49,
+      "kind": "native-client",
+      "target": "testAiProvider"
+    },
+    {
+      "file": "web/src/components/AI/index.tsx",
+      "line": 77,
+      "kind": "native-client",
+      "target": "summarizeAi"
+    },
+    {
+      "file": "web/src/components/AI/index.tsx",
+      "line": 81,
+      "kind": "native-client",
+      "target": "streamAiChat"
+    },
+    {
+      "file": "web/src/components/AI/index.tsx",
+      "line": 82,
+      "kind": "native-client",
+      "target": "streamAiWrite"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 17,
+      "kind": "native-client",
+      "target": "listOperations"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 17,
+      "kind": "native-client",
+      "target": "getMaintenance"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 27,
+      "kind": "native-client",
+      "target": "listOperations"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 36,
+      "kind": "native-client",
+      "target": "importNotes"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 41,
+      "kind": "native-client",
+      "target": "downloadOperation"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 55,
+      "kind": "native-client",
+      "target": "exportNotes"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 58,
+      "kind": "native-client",
+      "target": "createBackup"
+    },
+    {
+      "file": "web/src/components/DataOperations.tsx",
+      "line": 64,
+      "kind": "native-client",
+      "target": "cancelOperation"
+    },
+    {
+      "file": "web/src/components/JobStatus.tsx",
+      "line": 13,
+      "kind": "native-client",
+      "target": "getJobStatus"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 25,
+      "kind": "native-client",
+      "target": "listMcpServers"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 25,
+      "kind": "native-client",
+      "target": "getMcpAudit"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 35,
+      "kind": "native-client",
+      "target": "cancelMcpRun"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 55,
+      "kind": "native-client",
+      "target": "runMcpTools"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 56,
+      "kind": "native-client",
+      "target": "callMcpTool"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 64,
+      "kind": "native-client",
+      "target": "cancelMcpRun"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 80,
+      "kind": "native-client",
+      "target": "updateMcpServer"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 80,
+      "kind": "native-client",
+      "target": "createMcpServer"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 85,
+      "kind": "native-client",
+      "target": "discoverMcpTools"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 86,
+      "kind": "native-client",
+      "target": "deleteMcpServer"
+    },
+    {
+      "file": "web/src/components/McpClientSettings.tsx",
+      "line": 100,
+      "kind": "native-client",
+      "target": "importLegacyMcpServers"
+    },
+    {
+      "file": "web/src/components/McpSettings.tsx",
+      "line": 13,
+      "kind": "native-client",
+      "target": "getMcpStatus"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 30,
+      "kind": "native-client",
+      "target": "getPluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 147,
+      "kind": "native-client",
+      "target": "upsertPluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 151,
+      "kind": "native-client",
+      "target": "deletePluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 155,
+      "kind": "native-client",
+      "target": "listPluginDocuments"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 383,
+      "kind": "native-client",
+      "target": "upsertPluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 429,
+      "kind": "native-client",
+      "target": "upsertPluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 463,
+      "kind": "native-client",
+      "target": "upsertPluginDocument"
+    },
+    {
+      "file": "web/src/plugins/host.ts",
+      "line": 488,
+      "kind": "native-client",
+      "target": "upsertPluginDocument"
+    },
+    {
+      "file": "web/src/upstream/components/Auth/auth-client.ts",
+      "line": 104,
+      "kind": "native-client",
+      "target": "getProfile"
+    },
+    {
+      "file": "web/src/upstream/components/Auth/auth-client.ts",
+      "line": 124,
+      "kind": "native-client",
+      "target": "login"
+    },
+    {
+      "file": "web/src/upstream/components/Auth/auth-client.ts",
+      "line": 179,
+      "kind": "native-client",
+      "target": "verifyTwoFactor"
+    },
+    {
+      "file": "web/src/upstream/components/Auth/auth-client.ts",
+      "line": 219,
+      "kind": "native-client",
+      "target": "logout"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoAi/aiChatBox.tsx",
+      "line": 21,
+      "kind": "native-client",
+      "target": "getNote"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/cardHeader.tsx",
+      "line": 169,
+      "kind": "typed-facade",
+      "target": "notes.trashMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/commentButton.tsx",
+      "line": 181,
+      "kind": "typed-facade",
+      "target": "comments.list"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/commentButton.tsx",
+      "line": 214,
+      "kind": "typed-facade",
+      "target": "comments.create"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/commentButton.tsx",
+      "line": 229,
+      "kind": "typed-facade",
+      "target": "comments.delete"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/index.tsx",
+      "line": 100,
+      "kind": "typed-facade",
+      "target": "notes.trashMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/referencesContent.tsx",
+      "line": 19,
+      "kind": "typed-facade",
+      "target": "notes.detail"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoCard/referencesContent.tsx",
+      "line": 41,
+      "kind": "typed-facade",
+      "target": "notes.detail"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoFollowDialog/index.tsx",
+      "line": 77,
+      "kind": "typed-facade",
+      "target": "public.hubSiteList"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoFollowDialog/index.tsx",
+      "line": 99,
+      "kind": "typed-facade",
+      "target": "follows.follow"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoFollowDialog/index.tsx",
+      "line": 137,
+      "kind": "typed-facade",
+      "target": "follows.follow"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoFollowDialog/index.tsx",
+      "line": 164,
+      "kind": "typed-facade",
+      "target": "follows.unfollow"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoFollowDialog/index.tsx",
+      "line": 169,
+      "kind": "typed-facade",
+      "target": "follows.follow"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoMultiSelectPop/index.tsx",
+      "line": 23,
+      "kind": "typed-facade",
+      "target": "notes.updateMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoMultiSelectPop/index.tsx",
+      "line": 40,
+      "kind": "typed-facade",
+      "target": "tags.updateTagMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoMultiSelectPop/index.tsx",
+      "line": 61,
+      "kind": "typed-facade",
+      "target": "notes.deleteMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNoteHistory/NoteHistoryModal.tsx",
+      "line": 43,
+      "kind": "typed-facade",
+      "target": "notes.getNoteHistory"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNoteHistory/NoteHistoryModal.tsx",
+      "line": 48,
+      "kind": "typed-facade",
+      "target": "notes.detail"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNoteHistory/NoteHistoryModal.tsx",
+      "line": 54,
+      "kind": "typed-facade",
+      "target": "notes.upsert"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNotification/index.tsx",
+      "line": 32,
+      "kind": "typed-facade",
+      "target": "notifications.list"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNotification/index.tsx",
+      "line": 39,
+      "kind": "typed-facade",
+      "target": "notifications.unreadCount"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoNotification/index.tsx",
+      "line": 44,
+      "kind": "typed-facade",
+      "target": "notifications.markAsRead"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoReference/index.tsx",
+      "line": 15,
+      "kind": "typed-facade",
+      "target": "notes.noteReferenceList"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoResource/ResourceContextMenu.tsx",
+      "line": 85,
+      "kind": "typed-facade",
+      "target": "attachments.rename"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoResource/ResourceContextMenu.tsx",
+      "line": 122,
+      "kind": "typed-facade",
+      "target": "attachments.delete"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoResource/ResourceContextMenu.tsx",
+      "line": 133,
+      "kind": "typed-facade",
+      "target": "attachments.delete"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoResource/ResourceContextMenu.tsx",
+      "line": 158,
+      "kind": "typed-facade",
+      "target": "attachments.move"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoResource/ResourceMultiSelectpop.tsx",
+      "line": 29,
+      "kind": "typed-facade",
+      "target": "attachments.deleteMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoRightClickMenu/index.tsx",
+      "line": 327,
+      "kind": "typed-facade",
+      "target": "notes.trashMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoRightClickMenu/index.tsx",
+      "line": 333,
+      "kind": "typed-facade",
+      "target": "notes.deleteMany"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoRightClickMenu/index.tsx",
+      "line": 345,
+      "kind": "typed-facade",
+      "target": "notes.relatedNotes"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/AiPostProcessingSection.tsx",
+      "line": 43,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/AiToolsSection.tsx",
+      "line": 34,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/DefaultModelsSection.tsx",
+      "line": 74,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/DefaultModelsSection.tsx",
+      "line": 133,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/DefaultModelsSection.tsx",
+      "line": 192,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/DefaultModelsSection.tsx",
+      "line": 251,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 34,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingProgress"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 73,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingProgress"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 90,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingStart"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 125,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 168,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/EmbeddingSettingsSection.tsx",
+      "line": 212,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/GlobalPromptSection.tsx",
+      "line": 30,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/ModelDialogContent.tsx",
+      "line": 163,
+      "kind": "typed-facade",
+      "target": "ai.testConnect"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/ProviderCard.tsx",
+      "line": 284,
+      "kind": "typed-facade",
+      "target": "ai.testConnect"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/AiSetting/ProviderCard.tsx",
+      "line": 353,
+      "kind": "typed-facade",
+      "target": "ai.testConnect"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 67,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 75,
+      "kind": "typed-facade",
+      "target": "users.genLowPermToken"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 85,
+      "kind": "native-client",
+      "target": "getWebhookStatus"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 103,
+      "kind": "typed-facade",
+      "target": "users.upsertUser"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 153,
+      "kind": "native-client",
+      "target": "getPrivateAccountToken"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 211,
+      "kind": "native-client",
+      "target": "rotateAccountToken"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 285,
+      "kind": "native-client",
+      "target": "updateWebhookConfig"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 299,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 340,
+      "kind": "native-client",
+      "target": "getTwoFactorStatus"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/BasicSetting.tsx",
+      "line": 362,
+      "kind": "native-client",
+      "target": "setupTwoFactor"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/ExportSetting.tsx",
+      "line": 23,
+      "kind": "native-client",
+      "target": "listNotes"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/ExportSetting.tsx",
+      "line": 37,
+      "kind": "native-client",
+      "target": "exportTransfer"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HotkeySetting.tsx",
+      "line": 128,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 50,
+      "kind": "typed-facade",
+      "target": "public.testHttpProxy"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 82,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 115,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 148,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 180,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/HttpProxySetting.tsx",
+      "line": 212,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/ImportAIDialog.tsx",
+      "line": 140,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/ImportAIDialog.tsx",
+      "line": 147,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/ImportSetting.tsx",
+      "line": 26,
+      "kind": "native-client",
+      "target": "submitTransferImport"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/MusicSetting.tsx",
+      "line": 34,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/MusicSetting.tsx",
+      "line": 53,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/NativeDataOperations.tsx",
+      "line": 37,
+      "kind": "native-client",
+      "target": "listOperations"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/NativeDataOperations.tsx",
+      "line": 37,
+      "kind": "native-client",
+      "target": "getMaintenance"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/NativeDataOperations.tsx",
+      "line": 63,
+      "kind": "native-client",
+      "target": "createBackup"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/NativeDataOperations.tsx",
+      "line": 76,
+      "kind": "native-client",
+      "target": "cancelOperation"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 49,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 59,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 63,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 88,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 107,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 120,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 132,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 144,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 167,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 202,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 221,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 244,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 261,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 282,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 311,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 337,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 359,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 375,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 404,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 432,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 448,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/PerferSetting.tsx",
+      "line": 479,
+      "kind": "typed-facade",
+      "target": "config.update"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 25,
+      "kind": "native-client",
+      "target": "startOAuth"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 32,
+      "kind": "native-client",
+      "target": "confirmOAuthPassword"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 36,
+      "kind": "native-client",
+      "target": "unlinkOAuthIdentity"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 38,
+      "kind": "native-client",
+      "target": "bootstrapOAuthPassword"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 40,
+      "kind": "native-client",
+      "target": "testOAuthProvider"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/SSOSetting.tsx",
+      "line": 49,
+      "kind": "native-client",
+      "target": "saveOAuthProvider"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/StorageSetting.tsx",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getStorageConfig"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/StorageSetting.tsx",
+      "line": 17,
+      "kind": "native-client",
+      "target": "getStorageConfig"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/StorageSetting.tsx",
+      "line": 27,
+      "kind": "native-client",
+      "target": "setStorageDefault"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/StorageSetting.tsx",
+      "line": 51,
+      "kind": "native-client",
+      "target": "updateStorageProfile"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/UserSetting.tsx",
+      "line": 34,
+      "kind": "typed-facade",
+      "target": "users.upsertUserByAdmin"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoSettings/UserSetting.tsx",
+      "line": 138,
+      "kind": "typed-facade",
+      "target": "users.deleteUser"
+    },
+    {
+      "file": "web/src/upstream/components/BlinkoShareDialog/index.tsx",
+      "line": 215,
+      "kind": "typed-facade",
+      "target": "users.publicUserList"
+    },
+    {
+      "file": "web/src/upstream/components/Common/AttachmentRender/DraggableFileGrid.tsx",
+      "line": 50,
+      "kind": "typed-facade",
+      "target": "notes.updateAttachmentsOrder"
+    },
+    {
+      "file": "web/src/upstream/components/Common/AttachmentRender/audioRender.tsx",
+      "line": 47,
+      "kind": "typed-facade",
+      "target": "public.musicMetadata"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/Toolbar/AIWriteButton/index.tsx",
+      "line": 58,
+      "kind": "native-client",
+      "target": "summarizeAi"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/Toolbar/AIWriteButton/index.tsx",
+      "line": 69,
+      "kind": "native-client",
+      "target": "streamAiWrite"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/editorStore.tsx",
+      "line": 248,
+      "kind": "native-client",
+      "target": "uploadResource"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/editorStore.tsx",
+      "line": 250,
+      "kind": "native-client",
+      "target": "uploadResource"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/editorStore.tsx",
+      "line": 336,
+      "kind": "typed-facade",
+      "target": "notes.listByIds"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Editor/hooks/useEditor.ts",
+      "line": 545,
+      "kind": "typed-facade",
+      "target": "tags.fullTagNameById"
+    },
+    {
+      "file": "web/src/upstream/components/Common/MarkdownRender/LinkPreview.tsx",
+      "line": 46,
+      "kind": "typed-facade",
+      "target": "public.linkPreview"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Modals/LinkAccountModal.tsx",
+      "line": 21,
+      "kind": "typed-facade",
+      "target": "users.nativeAccountList"
+    },
+    {
+      "file": "web/src/upstream/components/Common/Modals/LinkAccountModal.tsx",
+      "line": 31,
+      "kind": "typed-facade",
+      "target": "users.linkAccount"
+    },
+    {
+      "file": "web/src/upstream/components/Common/RebuildEmbeddingProgress/index.tsx",
+      "line": 57,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingProgress"
+    },
+    {
+      "file": "web/src/upstream/components/Common/RebuildEmbeddingProgress/index.tsx",
+      "line": 100,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingStart"
+    },
+    {
+      "file": "web/src/upstream/components/Common/RebuildEmbeddingProgress/index.tsx",
+      "line": 117,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingStop"
+    },
+    {
+      "file": "web/src/upstream/components/Common/RebuildEmbeddingProgress/index.tsx",
+      "line": 119,
+      "kind": "typed-facade",
+      "target": "ai.rebuildEmbeddingProgress"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 45,
+      "kind": "typed-facade",
+      "target": "tags.updateTagIcon"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 75,
+      "kind": "typed-facade",
+      "target": "tags.updateTagIcon"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 201,
+      "kind": "typed-facade",
+      "target": "tags.updateTagName"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 237,
+      "kind": "typed-facade",
+      "target": "tags.updateTagOrder"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 272,
+      "kind": "typed-facade",
+      "target": "tags.updateTagOrder"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 286,
+      "kind": "typed-facade",
+      "target": "tags.deleteOnlyTag"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TagListPanel.tsx",
+      "line": 294,
+      "kind": "typed-facade",
+      "target": "tags.deleteTagWithAllNote"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TwoFactorModal/gen2FATokenModal.tsx",
+      "line": 29,
+      "kind": "native-client",
+      "target": "enableTwoFactor"
+    },
+    {
+      "file": "web/src/upstream/components/Common/TwoFactorModal/gen2FATokenModal.tsx",
+      "line": 114,
+      "kind": "native-client",
+      "target": "disableTwoFactor"
+    },
+    {
+      "file": "web/src/upstream/components/Common/UpdateUserInfo.tsx",
+      "line": 46,
+      "kind": "typed-facade",
+      "target": "users.upsertUser"
+    },
+    {
+      "file": "web/src/upstream/components/Common/UpdateUserInfo.tsx",
+      "line": 70,
+      "kind": "typed-facade",
+      "target": "users.upsertUser"
+    },
+    {
+      "file": "web/src/upstream/components/Common/UploadFile/index.tsx",
+      "line": 38,
+      "kind": "native-client",
+      "target": "uploadResource"
+    },
+    {
+      "file": "web/src/upstream/components/Layout/index.tsx",
+      "line": 151,
+      "kind": "typed-facade",
+      "target": "notes.clearRecycleBin"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/NoteOrganization.tsx",
+      "line": 20,
+      "kind": "native-client",
+      "target": "generateNoteOrganization"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/NoteOrganization.tsx",
+      "line": 27,
+      "kind": "native-client",
+      "target": "applyNoteOrganization"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/NoteOrganization.tsx",
+      "line": 27,
+      "kind": "native-client",
+      "target": "rejectNoteOrganization"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/OrganizationSettings.tsx",
+      "line": 12,
+      "kind": "native-client",
+      "target": "getOrganizationSettings"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/OrganizationSettings.tsx",
+      "line": 13,
+      "kind": "native-client",
+      "target": "saveOrganizationSettings"
+    },
+    {
+      "file": "web/src/upstream/components/NoteOrganization/useOrganization.ts",
+      "line": 12,
+      "kind": "native-client",
+      "target": "getNoteOrganization"
+    },
+    {
+      "file": "web/src/upstream/hooks/useDragCard.tsx",
+      "line": 130,
+      "kind": "typed-facade",
+      "target": "notes.updateNotesOrder"
+    },
+    {
+      "file": "web/src/upstream/pages/ai-share.tsx",
+      "line": 48,
+      "kind": "typed-facade",
+      "target": "conversation.publicDetail"
+    },
+    {
+      "file": "web/src/upstream/pages/oauth-callback.tsx",
+      "line": 19,
+      "kind": "native-client",
+      "target": "exchangeOAuth"
+    },
+    {
+      "file": "web/src/upstream/pages/review.tsx",
+      "line": 159,
+      "kind": "typed-facade",
+      "target": "notes.reviewNote"
+    },
+    {
+      "file": "web/src/upstream/pages/review.tsx",
+      "line": 167,
+      "kind": "typed-facade",
+      "target": "notes.reviewNote"
+    },
+    {
+      "file": "web/src/upstream/pages/review.tsx",
+      "line": 178,
+      "kind": "typed-facade",
+      "target": "notes.detail"
+    },
+    {
+      "file": "web/src/upstream/pages/review.tsx",
+      "line": 205,
+      "kind": "typed-facade",
+      "target": "notes.deleteMany"
+    },
+    {
+      "file": "web/src/upstream/pages/share/[id].tsx",
+      "line": 34,
+      "kind": "typed-facade",
+      "target": "notes.publicDetail"
+    },
+    {
+      "file": "web/src/upstream/pages/signin.tsx",
+      "line": 45,
+      "kind": "native-client",
+      "target": "listOAuthProviders"
+    },
+    {
+      "file": "web/src/upstream/pages/signin.tsx",
+      "line": 158,
+      "kind": "native-client",
+      "target": "startOAuth"
+    },
+    {
+      "file": "web/src/upstream/pages/signup.tsx",
+      "line": 104,
+      "kind": "typed-facade",
+      "target": "users.register"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 44,
+      "kind": "typed-facade",
+      "target": "ai.getAllProviders"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 52,
+      "kind": "typed-facade",
+      "target": "ai.getAllModels"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 63,
+      "kind": "typed-facade",
+      "target": "ai.createProvider"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 70,
+      "kind": "typed-facade",
+      "target": "ai.updateProvider"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 77,
+      "kind": "typed-facade",
+      "target": "ai.deleteProvider"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 85,
+      "kind": "typed-facade",
+      "target": "ai.createModel"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 93,
+      "kind": "typed-facade",
+      "target": "ai.updateModel"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 101,
+      "kind": "typed-facade",
+      "target": "ai.deleteModel"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 109,
+      "kind": "typed-facade",
+      "target": "ai.createModelsFromProvider"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 121,
+      "kind": "typed-facade",
+      "target": "ai.fetchProviderModels"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 215,
+      "kind": "typed-facade",
+      "target": "mcpServers.list"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 222,
+      "kind": "typed-facade",
+      "target": "mcpServers.connectionStatus"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 239,
+      "kind": "typed-facade",
+      "target": "mcpServers.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 257,
+      "kind": "typed-facade",
+      "target": "mcpServers.update"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 264,
+      "kind": "typed-facade",
+      "target": "mcpServers.delete"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 271,
+      "kind": "typed-facade",
+      "target": "mcpServers.toggle"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 278,
+      "kind": "typed-facade",
+      "target": "mcpServers.testConnection"
+    },
+    {
+      "file": "web/src/upstream/store/aiSettingStore.tsx",
+      "line": 286,
+      "kind": "typed-facade",
+      "target": "mcpServers.disconnect"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 87,
+      "kind": "typed-facade",
+      "target": "conversation.detail"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 94,
+      "kind": "typed-facade",
+      "target": "conversation.list"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 110,
+      "kind": "typed-facade",
+      "target": "conversation.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 116,
+      "kind": "typed-facade",
+      "target": "message.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 184,
+      "kind": "typed-facade",
+      "target": "message.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 196,
+      "kind": "typed-facade",
+      "target": "ai.summarizeConversationTitle"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 215,
+      "kind": "typed-facade",
+      "target": "message.delete"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 225,
+      "kind": "typed-facade",
+      "target": "message.update"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 231,
+      "kind": "typed-facade",
+      "target": "message.clearAfter"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 262,
+      "kind": "typed-facade",
+      "target": "conversation.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 267,
+      "kind": "typed-facade",
+      "target": "message.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 339,
+      "kind": "typed-facade",
+      "target": "ai.autoTag"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 373,
+      "kind": "typed-facade",
+      "target": "ai.autoEmoji"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 384,
+      "kind": "typed-facade",
+      "target": "tags.updateTagIcon"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 423,
+      "kind": "typed-facade",
+      "target": "message.create"
+    },
+    {
+      "file": "web/src/upstream/store/aiStore.tsx",
+      "line": 431,
+      "kind": "typed-facade",
+      "target": "message.create"
+    },
+    {
+      "file": "web/src/upstream/store/analyticsStore.ts",
+      "line": 35,
+      "kind": "typed-facade",
+      "target": "analytics.dailyNoteCount"
+    },
+    {
+      "file": "web/src/upstream/store/analyticsStore.ts",
+      "line": 42,
+      "kind": "typed-facade",
+      "target": "analytics.monthlyStats"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 162,
+      "kind": "typed-facade",
+      "target": "notes.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 228,
+      "kind": "typed-facade",
+      "target": "notes.upsert"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 251,
+      "kind": "typed-facade",
+      "target": "notes.shareNote"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 261,
+      "kind": "typed-facade",
+      "target": "notes.internalShareNote"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 271,
+      "kind": "typed-facade",
+      "target": "notes.getInternalSharedUsers"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 399,
+      "kind": "typed-facade",
+      "target": "notes.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 407,
+      "kind": "typed-facade",
+      "target": "users.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 413,
+      "kind": "typed-facade",
+      "target": "notes.detail"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 419,
+      "kind": "typed-facade",
+      "target": "notes.dailyReviewNoteList"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 425,
+      "kind": "typed-facade",
+      "target": "notes.randomNoteList"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 431,
+      "kind": "typed-facade",
+      "target": "attachments.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 437,
+      "kind": "typed-facade",
+      "target": "tags.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 455,
+      "kind": "typed-facade",
+      "target": "config.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 464,
+      "kind": "typed-facade",
+      "target": "task.list"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 476,
+      "kind": "typed-facade",
+      "target": "task.upsertTask"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 478,
+      "kind": "typed-facade",
+      "target": "task.upsertTask"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 486,
+      "kind": "typed-facade",
+      "target": "task.upsertTask"
+    },
+    {
+      "file": "web/src/upstream/store/blinkoStore.tsx",
+      "line": 488,
+      "kind": "typed-facade",
+      "target": "task.upsertTask"
+    },
+    {
+      "file": "web/src/upstream/store/hubStore.tsx",
+      "line": 22,
+      "kind": "typed-facade",
+      "target": "notes.publicList"
+    },
+    {
+      "file": "web/src/upstream/store/hubStore.tsx",
+      "line": 25,
+      "kind": "typed-facade",
+      "target": "follows.recommandList"
+    },
+    {
+      "file": "web/src/upstream/store/hubStore.tsx",
+      "line": 46,
+      "kind": "typed-facade",
+      "target": "public.siteInfo"
+    },
+    {
+      "file": "web/src/upstream/store/hubStore.tsx",
+      "line": 52,
+      "kind": "typed-facade",
+      "target": "follows.followerList"
+    },
+    {
+      "file": "web/src/upstream/store/hubStore.tsx",
+      "line": 58,
+      "kind": "typed-facade",
+      "target": "follows.followList"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAgentStore.ts",
+      "line": 59,
+      "kind": "native-client",
+      "target": "cancelAgentRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiCatalogStore.ts",
+      "line": 26,
+      "kind": "native-client",
+      "target": "listAiModels"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiCatalogStore.ts",
+      "line": 31,
+      "kind": "native-client",
+      "target": "getAiCatalog"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiCatalogStore.ts",
+      "line": 37,
+      "kind": "native-client",
+      "target": "updateAiCatalog"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiCatalogStore.ts",
+      "line": 44,
+      "kind": "native-client",
+      "target": "testAiModel"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 73,
+      "kind": "native-client",
+      "target": "listAiConversations"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 115,
+      "kind": "native-client",
+      "target": "getAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 136,
+      "kind": "native-client",
+      "target": "listAiMessages"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 157,
+      "kind": "native-client",
+      "target": "getAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 179,
+      "kind": "native-client",
+      "target": "listAiMessages"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 189,
+      "kind": "native-client",
+      "target": "getAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 245,
+      "kind": "native-client",
+      "target": "createAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 264,
+      "kind": "native-client",
+      "target": "createAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 267,
+      "kind": "native-client",
+      "target": "createAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 271,
+      "kind": "native-client",
+      "target": "cancelAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 284,
+      "kind": "native-client",
+      "target": "streamAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 307,
+      "kind": "native-client",
+      "target": "getAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 329,
+      "kind": "native-client",
+      "target": "cancelAiRun"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 350,
+      "kind": "native-client",
+      "target": "getAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 351,
+      "kind": "native-client",
+      "target": "renameAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 367,
+      "kind": "native-client",
+      "target": "getAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/nativeAiStore.ts",
+      "line": 368,
+      "kind": "native-client",
+      "target": "deleteAiConversation"
+    },
+    {
+      "file": "web/src/upstream/store/resourceStore.tsx",
+      "line": 94,
+      "kind": "typed-facade",
+      "target": "attachments.move"
+    },
+    {
+      "file": "web/src/upstream/store/resourceStore.tsx",
+      "line": 195,
+      "kind": "typed-facade",
+      "target": "attachments.createFolder"
+    },
+    {
+      "file": "web/src/upstream/store/resourceStore.tsx",
+      "line": 243,
+      "kind": "typed-facade",
+      "target": "attachments.move"
+    },
+    {
+      "file": "web/src/upstream/store/user.ts",
+      "line": 101,
+      "kind": "typed-facade",
+      "target": "users.detail"
+    },
+    {
+      "file": "web/src/upstream/store/user.ts",
+      "line": 110,
+      "kind": "typed-facade",
+      "target": "users.canRegister"
+    },
+    {
+      "file": "web/src/upstream/store/user.ts",
+      "line": 179,
+      "kind": "typed-facade",
+      "target": "fonts.list"
+    },
+    {
+      "file": "web/src/upstream-api/auth.ts",
+      "line": 3,
+      "kind": "native-client",
+      "target": "login"
+    },
+    {
+      "file": "web/src/upstream-api/auth.ts",
+      "line": 4,
+      "kind": "native-client",
+      "target": "getProfile"
+    },
+    {
+      "file": "web/src/upstream-api/auth.ts",
+      "line": 5,
+      "kind": "native-client",
+      "target": "logout"
+    },
+    {
+      "file": "web/src/upstream-api/dataOperations.ts",
+      "line": 44,
+      "kind": "native-client",
+      "target": "downloadOperation"
+    },
+    {
+      "file": "web/src/upstream-api/dataOperations.ts",
+      "line": 60,
+      "kind": "native-client",
+      "target": "preflightTransfer"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "listComments"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "createComment"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "deleteComment"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "updateComment"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 15,
+      "kind": "native-client",
+      "target": "getConfiguration"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 15,
+      "kind": "native-client",
+      "target": "getBootstrap"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 15,
+      "kind": "native-client",
+      "target": "updateConfiguration"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getPrivateAccountToken"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "rotateAccountToken"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "issueAccountMcpToken"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "updateUserPassword"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "updateUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "createUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "resetUserPassword"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "updateUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "deleteUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "listUserDirectory"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getBootstrap"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "listUsers"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "getBootstrap"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "initializeSetup"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "registerUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "createUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "deleteUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "updateUser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 16,
+      "kind": "native-client",
+      "target": "updateUserPassword"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "updateAttachmentOrder"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "shareNote"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "updateNote"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "updateNotesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "trashNotesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "deleteNotesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "clearNoteRecycleBin"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "updateNotesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "getNoteHistory"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "listReviewNotes"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "listReviewNotes"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "updateInternalShares"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "getInternalShares"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "deleteTagWithNotes"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "getTagFullName"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "updateNotesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "renameTag"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "listTags"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "getTagFullName"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "updateTagIcon"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "updateTagOrder"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "deleteTag"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 18,
+      "kind": "native-client",
+      "target": "deleteTagWithNotes"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "createResourceFolder"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "renameResourceFolder"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "renameResource"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "moveResources"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "listResourceBrowser"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "deleteResourcesBatch"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "deleteResourceFolder"
+    },
+    {
+      "file": "web/src/upstream-api/index.ts",
+      "line": 19,
+      "kind": "native-client",
+      "target": "deleteResource"
+    },
+    {
+      "file": "web/src/upstream-api/mcp.ts",
+      "line": 45,
+      "kind": "native-client",
+      "target": "listMcpServers"
+    },
+    {
+      "file": "web/src/upstream-api/mcp.ts",
+      "line": 46,
+      "kind": "native-client",
+      "target": "createMcpServer"
+    },
+    {
+      "file": "web/src/upstream-api/mcp.ts",
+      "line": 47,
+      "kind": "native-client",
+      "target": "updateMcpServer"
+    },
+    {
+      "file": "web/src/upstream-api/mcp.ts",
+      "line": 48,
+      "kind": "native-client",
+      "target": "deleteMcpServer"
+    },
+    {
+      "file": "web/src/upstream-api/mcp.ts",
+      "line": 49,
+      "kind": "native-client",
+      "target": "discoverMcpTools"
+    },
+    {
+      "file": "web/src/upstream-api/notes.ts",
+      "line": 7,
+      "kind": "native-client",
+      "target": "listNoteCards"
+    },
+    {
+      "file": "web/src/upstream-api/notes.ts",
+      "line": 10,
+      "kind": "native-client",
+      "target": "getNoteDetail"
+    },
+    {
+      "file": "web/src/upstream-api/reports.ts",
+      "line": 4,
+      "kind": "native-client",
+      "target": "getFontData"
+    },
+    {
+      "file": "web/src/upstream-api/reports.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "analyticsDaily"
+    },
+    {
+      "file": "web/src/upstream-api/reports.ts",
+      "line": 17,
+      "kind": "native-client",
+      "target": "analyticsMonthly"
+    },
+    {
+      "file": "web/src/upstream-api/reports.ts",
+      "line": 27,
+      "kind": "native-client",
+      "target": "fontsList"
+    },
+    {
+      "file": "web/src/upstream-api/resources.ts",
+      "line": 80,
+      "kind": "native-client",
+      "target": "deleteResource"
+    },
+    {
+      "file": "web/src/upstream-api/resources.ts",
+      "line": 81,
+      "kind": "native-client",
+      "target": "deleteResource"
+    },
+    {
+      "file": "web/src/upstream-api/resources.ts",
+      "line": 84,
+      "kind": "native-client",
+      "target": "listResourceBrowser"
+    },
+    {
+      "file": "web/src/upstream-api/resources.ts",
+      "line": 86,
+      "kind": "native-client",
+      "target": "deleteResource"
+    },
+    {
+      "file": "web/src/upstream-api/schedules.ts",
+      "line": 2,
+      "kind": "native-client",
+      "target": "listSchedules"
+    },
+    {
+      "file": "web/src/upstream-api/schedules.ts",
+      "line": 3,
+      "kind": "native-client",
+      "target": "upsertSchedule"
+    },
+    {
+      "file": "web/src/upstream-api/shares.ts",
+      "line": 11,
+      "kind": "native-client",
+      "target": "getPublicShareProduct"
+    },
+    {
+      "file": "web/src/upstream-api/shares.ts",
+      "line": 12,
+      "kind": "native-client",
+      "target": "listPublicShareProducts"
+    },
+    {
+      "file": "web/src/upstream-api/shares.ts",
+      "line": 13,
+      "kind": "native-client",
+      "target": "listPublicShareComments"
+    },
+    {
+      "file": "web/src/upstream-api/shares.ts",
+      "line": 14,
+      "kind": "native-client",
+      "target": "createPublicGuestComment"
+    },
+    {
+      "file": "web/src/upstream-api/shares.ts",
+      "line": 15,
+      "kind": "native-client",
+      "target": "getPublicShareResourceContent"
+    }
+  ]
+}

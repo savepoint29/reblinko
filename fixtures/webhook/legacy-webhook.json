@@ -1,0 +1,46 @@
+{
+  "fixture_version": 1,
+  "status": "frozen-static-contract",
+  "upstream_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "contract": {
+    "config_key": "webhookEndpoint",
+    "transport": "HTTP POST via axios",
+    "body_shape": {
+      "data": "event-specific payload",
+      "webhookType": "create | update | delete",
+      "activityType": "blinko.note.<webhookType>"
+    },
+    "headers": "No custom signature headers in the frozen 1.8.8 SendWebhook implementation.",
+    "failure_behavior": "Errors are caught/logged and do not fail the originating note operation.",
+    "note_events": [
+      "create",
+      "update",
+      "delete"
+    ],
+    "sources": [
+      "server/lib/helper.ts::SendWebhook",
+      "server/routerTrpc/note.ts"
+    ]
+  },
+  "examples": [
+    {
+      "webhookType": "create",
+      "activityType": "blinko.note.create",
+      "data": {
+        "id": 101,
+        "content": "synthetic"
+      }
+    },
+    {
+      "webhookType": "delete",
+      "activityType": "blinko.note.delete",
+      "data": {
+        "ids": [
+          101,
+          102
+        ]
+      }
+    }
+  ],
+  "sanitization": "Examples are synthetic; no real endpoint or user data."
+}

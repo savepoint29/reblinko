@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "upstream_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "postgres": "14",
+  "profiles": {
+    "empty": {
+      "accounts": 0,
+      "notes": 0,
+      "attachments": 0,
+      "description": "migrations only"
+    },
+    "small": {
+      "description": "minimal synthetic compatibility dataset",
+      "required_entities": [
+        "accounts",
+        "notes",
+        "tag",
+        "tagsToNote",
+        "noteReference",
+        "comments",
+        "attachments",
+        "config",
+        "conversation",
+        "message",
+        "notifications",
+        "follows"
+      ]
+    },
+    "legacy_rich": {
+      "description": "migration/compatibility stress dataset",
+      "required_entities": [
+        "small profile",
+        "noteHistory",
+        "noteInternalShare",
+        "aiProviders",
+        "aiModels",
+        "aiScheduledTask",
+        "mcpServers",
+        "plugin",
+        "fonts",
+        "session"
+      ],
+      "required_variants": [
+        "/api/file/*",
+        "/api/s3file/*",
+        "nested perfixPath",
+        "oauth/loginType",
+        "low-permission api token",
+        "2FA config",
+        "MCP stdio/sse/streamable-http"
+      ]
+    }
+  },
+  "invariants": [
+    "all records are synthetic",
+    "no production tokens, passwords or note text",
+    "representative attachment paths are preserved exactly",
+    "row counts and stable content hashes are emitted by generation tooling"
+  ]
+}

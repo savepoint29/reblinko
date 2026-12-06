@@ -1,0 +1,37 @@
+CREATE TABLE IF NOT EXISTS "notes" (
+    "id" SERIAL PRIMARY KEY,
+    "type" INTEGER NOT NULL DEFAULT 0,
+    "content" VARCHAR NOT NULL DEFAULT '',
+    "isArchived" BOOLEAN NOT NULL DEFAULT false,
+    "isRecycle" BOOLEAN NOT NULL DEFAULT false,
+    "isShare" BOOLEAN NOT NULL DEFAULT false,
+    "isTop" BOOLEAN NOT NULL DEFAULT false,
+    "isReviewed" BOOLEAN NOT NULL DEFAULT false,
+    "sharePassword" VARCHAR NOT NULL DEFAULT '',
+    "shareEncryptedUrl" VARCHAR,
+    "shareExpiryDate" TIMESTAMPTZ(6),
+    "shareMaxView" INTEGER DEFAULT 0,
+    "shareViewCount" INTEGER DEFAULT 0,
+    "metadata" JSON,
+    "accountId" INTEGER,
+    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" TIMESTAMPTZ(6) NOT NULL DEFAULT now(),
+    "updatedAt" TIMESTAMPTZ(6) NOT NULL DEFAULT now()
+);
+
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "isArchived" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "isRecycle" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "isShare" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "isTop" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "isReviewed" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "sharePassword" VARCHAR NOT NULL DEFAULT '';
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "shareEncryptedUrl" VARCHAR;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "shareExpiryDate" TIMESTAMPTZ(6);
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "shareMaxView" INTEGER DEFAULT 0;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "shareViewCount" INTEGER DEFAULT 0;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "metadata" JSON;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "accountId" INTEGER;
+ALTER TABLE "notes" ADD COLUMN IF NOT EXISTS "sortOrder" INTEGER NOT NULL DEFAULT 0;
+
+CREATE INDEX IF NOT EXISTS "notes_account_state_order_idx"
+ON "notes" ("accountId", "isRecycle", "isArchived", "isTop" DESC, "sortOrder" ASC, "updatedAt" DESC);

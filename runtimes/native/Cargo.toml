@@ -1,0 +1,48 @@
+[package]
+name = "blinko-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "blinko-snapshot"
+path = "src/bin/snapshot.rs"
+
+[features]
+default = []
+embedded-web = ["dep:rust-embed"]
+
+[dependencies]
+async-trait.workspace = true
+chrono = "0.4"
+axum.workspace = true
+blinko-core = { path = "../../crates/blinko-core" }
+blinko-contract = { path = "../../crates/blinko-contract" }
+blinko-infra = { path = "../../crates/blinko-infra" }
+blinko-compat = { path = "../../crates/blinko-compat" }
+futures-util.workspace = true
+hex.workspace = true
+hmac.workspace = true
+mime_guess.workspace = true
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+rust-embed = { workspace = true, optional = true }
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tower-http.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+jsonwebtoken.workspace = true
+url.workspace = true
+base64.workspace = true
+object_store.workspace = true
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }

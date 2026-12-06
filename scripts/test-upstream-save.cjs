@@ -1,0 +1,8 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const ts=require('../web/node_modules/typescript');
+const code=ts.transpileModule(fs.readFileSync(require('path').join(__dirname,'../web/src/upstream/store/standard/PromiseState.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+class State{constructor(){this.value=false}setValue(v){this.value=v}}
+const toast={error(){},success(){},dismiss(){}};
+const dependencies={mobx:{makeAutoObservable(){}},'../root':{RootStore:{Get:()=>({isOnline:true,...toast}),init:()=>({add(){}})}},'./base':{BaseState:State,BooleanState:State,NumberState:State},'./StorageState':{StorageState:State},'@/lib/event':{eventBus:{emit(){}}},'@/lib/i18n':{default:{t:x=>x}},'@/lib/blinkoEndpoint':{isTauriAndEndpointUndefined:()=>false}};
+const result={};vm.runInNewContext(code,{exports:result,require:n=>dependencies[n]||{}});
+(async()=>{const error=new Error('save failed');const state=new result.PromiseState({throwOnError:true,function:async()=>{throw error}});await assert.rejects(state.call(),e=>e===error);assert.equal(state.loading.value,false);let resolve;const waiting=new result.PromiseState({throwOnError:true,function:()=>new Promise(r=>{resolve=r})});const first=waiting.call();await assert.rejects(waiting.call(),/already in progress/);assert.equal(waiting.loading.value,true,'rejected duplicate cannot unlock the running write');resolve({id:1});await first;assert.equal(waiting.loading.value,false);console.log('failed write rejects; loading resets; caller cannot clear draft as success')})().catch(e=>{console.error(e);process.exitCode=1});

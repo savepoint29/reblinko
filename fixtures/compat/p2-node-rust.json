@@ -1,0 +1,414 @@
+{
+  "fixture_version": 1,
+  "source_behavior": "Blinko 1.8.8",
+  "upstream_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "capture_kind": "frozen source-derived Node behavior vectors",
+  "live_node_process_in_ci": false,
+  "auth": {
+    "login_request": {
+      "node_input": {
+        "username": "demo",
+        "password": "secret"
+      },
+      "rust_native_expected": {
+        "name": "demo",
+        "password": "secret"
+      }
+    },
+    "logout_response": {
+      "node_expected": {
+        "message": "Logout successful"
+      }
+    },
+    "token_candidates": {
+      "authorization": "Bearer header-token",
+      "query_token": "query-token",
+      "node_expected_order": [
+        "header-token",
+        "query-token"
+      ]
+    },
+    "error_mapping": {
+      "login_unauthorized": {
+        "status": 401,
+        "error": "Authentication failed"
+      },
+      "profile_missing_token": {
+        "status": 401,
+        "error": "Not authenticated"
+      },
+      "profile_invalid_token": {
+        "status": 401,
+        "error": "Invalid token"
+      },
+      "profile_missing_user": {
+        "status": 404,
+        "error": "User not found"
+      }
+    },
+    "query_token_wiring": {
+      "adapter_capability": "implemented",
+      "http_wiring_phase": "P2.5 facade",
+      "reason": "keep legacy transport concerns out of native /api/v2 middleware"
+    }
+  },
+  "notes": {
+    "list_vectors": [
+      {
+        "name": "defaults",
+        "node_input": {},
+        "native_expected": {
+          "page": 1,
+          "size": 30,
+          "note_type": null,
+          "is_archived": false,
+          "is_recycle": false,
+          "direction": "desc",
+          "time_order": "updated_at"
+        }
+      },
+      {
+        "name": "null archive and explicit type",
+        "node_input": {
+          "type": 2,
+          "isArchived": null,
+          "orderBy": "asc"
+        },
+        "native_expected": {
+          "page": 1,
+          "size": 30,
+          "note_type": 2,
+          "is_archived": null,
+          "is_recycle": false,
+          "direction": "asc",
+          "time_order": "created_at"
+        }
+      }
+    ],
+    "upsert_vectors": [
+      {
+        "name": "default create keeps legacy sentinel",
+        "node_input": {},
+        "native_expected": {
+          "kind": "create",
+          "content": "",
+          "note_type": -1,
+          "is_share": false,
+          "is_top": false
+        }
+      },
+      {
+        "name": "update sentinel means unchanged type",
+        "node_input": {
+          "id": 42,
+          "content": "changed",
+          "type": -1,
+          "isArchived": true,
+          "isRecycle": false
+        },
+        "native_expected": {
+          "kind": "update",
+          "note_id": 42,
+          "content": "changed",
+          "note_type": null,
+          "is_archived": true,
+          "is_recycle": false
+        }
+      },
+      {
+        "name": "create ignores archive recycle state",
+        "node_input": {
+          "content": "new",
+          "type": 0,
+          "isArchived": true,
+          "isRecycle": true,
+          "isTop": true,
+          "isShare": true
+        },
+        "native_expected": {
+          "kind": "create",
+          "content": "new",
+          "note_type": 0,
+          "is_share": true,
+          "is_top": true
+        }
+      }
+    ],
+    "unsupported_until_later_phase": [
+      "isUseAiQuery with non-empty searchText",
+      "createdAt upsert",
+      "updatedAt upsert"
+    ],
+    "error_mapping": {
+      "detail_not_found": "null",
+      "upsert_not_found_or_forbidden": {
+        "status": 500,
+        "error": "Note not found or you do not have edit permission"
+      },
+      "unauthorized": {
+        "status": 401,
+        "error": "Unauthorized"
+      }
+    },
+    "search_vectors": [
+      {
+        "name": "search text enables P3.4 filters and suppresses isShare",
+        "node_input": {
+          "tagId": 7,
+          "searchText": "星空",
+          "isShare": true,
+          "withoutTag": true,
+          "withFile": true,
+          "withLink": true,
+          "startDate": "2026-01-01T00:00:00.000Z",
+          "endDate": "2026-12-31T23:59:59.999Z",
+          "hasTodo": true
+        },
+        "native_expected": {
+          "tag_id": 7,
+          "search_text": "星空",
+          "is_share": null,
+          "without_tag": true,
+          "with_file": true,
+          "with_link": true,
+          "start_date": "2026-01-01T00:00:00.000Z",
+          "end_date": "2026-12-31T23:59:59.999Z",
+          "has_todo": true
+        }
+      },
+      {
+        "name": "empty search keeps share filter and empty AI mode falls through",
+        "node_input": {
+          "searchText": "",
+          "isShare": true,
+          "isUseAiQuery": true
+        },
+        "native_expected": {
+          "tag_id": null,
+          "search_text": null,
+          "is_share": true,
+          "without_tag": false,
+          "with_file": false,
+          "with_link": false,
+          "start_date": null,
+          "end_date": null,
+          "has_todo": false
+        }
+      },
+      {
+        "name": "incomplete date range is ignored",
+        "node_input": {
+          "startDate": "2026-01-01T00:00:00.000Z"
+        },
+        "native_expected": {
+          "tag_id": null,
+          "search_text": null,
+          "is_share": null,
+          "without_tag": false,
+          "with_file": false,
+          "with_link": false,
+          "start_date": null,
+          "end_date": null,
+          "has_todo": false
+        }
+      }
+    ],
+    "search_semantics": {
+      "source": "Blinko 1.8.8 server/routerTrpc/note.ts notes.list",
+      "text_match": "case-insensitive contains over note content OR attachment path",
+      "share_filter": "isShare is applied only when searchText is empty",
+      "tag_filter": "truthy tagId restricts results to notes related through tagsToNote",
+      "without_tag": "requires no tagsToNote relation",
+      "with_file": "requires at least one attachment",
+      "date_range": "createdAt range applies only when both startDate and endDate are present",
+      "override_precedence": [
+        "withLink replaces the text-search OR condition",
+        "hasTodo is applied after withLink and replaces it when both are true"
+      ],
+      "link_patterns": [
+        "http://",
+        "https://"
+      ],
+      "todo_patterns": [
+        "- [ ]",
+        "- [x]",
+        "* [ ]",
+        "* [x]"
+      ],
+      "ai_query": "non-empty isUseAiQuery remains deferred to the AI phase",
+      "rust_security_hardening": [
+        "account ownership remains an independent AND predicate for withLink/hasTodo; upstream 1.8.8 can lose its ownership OR when these filters replace where.OR",
+        "internal shared-note search is deferred until the sharing/collaboration implementation"
+      ],
+      "postgres": "parameterized ILIKE; pg_trgm indexes accelerate longer terms while short Chinese terms still fall back to correct ILIKE semantics"
+    },
+    "attachment_upsert_semantics": {
+      "source": "Blinko 1.8.8 server/routerTrpc/note.ts notes.upsert",
+      "upload": "file upload creates an attachment row before note association",
+      "association": "attachments are associated to the target note by matching attachment.path",
+      "update": "existing note attachments are retained; supplied paths add associations and omitted paths do not detach old attachments",
+      "ordering": "note list/detail attachments order by sortOrder asc, id asc",
+      "rust_security_hardening": "path association requires both the target note and candidate attachment to be owned by the authenticated account"
+    }
+  },
+  "note": "These vectors freeze behavior observed in the 1.8.8 Node source and frontend contract. CI compares Rust adapter output against the frozen Node-side expectations; it does not boot the full historical Node application.",
+  "tags": {
+    "list_output_fields": [
+      "id",
+      "name",
+      "icon",
+      "parent",
+      "sortOrder",
+      "createdAt",
+      "updatedAt"
+    ],
+    "full_name_vectors": [
+      {
+        "name": "root",
+        "chain": [
+          "root"
+        ],
+        "expected": "#root"
+      },
+      {
+        "name": "nested",
+        "chain": [
+          "parent",
+          "child"
+        ],
+        "expected": "#parent/child"
+      }
+    ],
+    "mutation_vectors": {
+      "batch_update_returns": true,
+      "rename_returns": true,
+      "delete_only_returns": true,
+      "delete_with_notes_returns": true
+    }
+  },
+  "references": {
+    "upsert_semantics": {
+      "omitted": "leave existing relations unchanged",
+      "empty_array": "remove all forward references",
+      "non_empty": "replace forward references with supplied note ids"
+    },
+    "detail_shape": {
+      "references": "toNoteId + toNote(content, createdAt, updatedAt)",
+      "referencedBy": "fromNoteId + fromNote(content, createdAt, updatedAt)"
+    },
+    "security_hardening": [
+      "source note must belong to the authenticated account",
+      "referenced notes must belong to the authenticated account",
+      "self-reference is ignored"
+    ]
+  },
+  "comments": {
+    "procedures": {
+      "create": {
+        "auth": "public",
+        "returns": true
+      },
+      "list": {
+        "auth": "public",
+        "defaults": {
+          "page": 1,
+          "size": 20,
+          "orderBy": "desc"
+        }
+      },
+      "delete": {
+        "auth": "required",
+        "returns": {
+          "success": true
+        }
+      },
+      "update": {
+        "auth": "required",
+        "ownership": "comment author"
+      }
+    },
+    "access": [
+      "owner",
+      "public share without password and before expiry"
+    ],
+    "hierarchy": "top-level pagination with recursive replies ordered createdAt asc",
+    "delete_semantics": "comment author or note owner; delete target plus direct replies",
+    "deferred_side_effects": [
+      "@Blinko AI response to P6 AI",
+      "comment notifications to later jobs/notification phase"
+    ]
+  },
+  "share": {
+    "source": "Blinko 1.8.8 server/routerTrpc/note.ts",
+    "share_note": {
+      "auth": "required",
+      "route": "/v1/note/share",
+      "share_id": "8 lowercase alphanumeric characters when no existing shareEncryptedUrl is present",
+      "reuse": "existing shareEncryptedUrl is reused while sharing remains configured",
+      "cancel": {
+        "isShare": false,
+        "sharePassword": "",
+        "shareExpiryDate": null,
+        "shareEncryptedUrl": null
+      },
+      "optional_update_semantics": [
+        "omitted password leaves the existing sharePassword unchanged",
+        "omitted expireAt leaves the existing shareExpiryDate unchanged"
+      ]
+    },
+    "public_detail": {
+      "auth": "public",
+      "route": "/v1/note/public-detail",
+      "lookup": [
+        "shareEncryptedUrl match",
+        "isShare=true",
+        "isRecycle=false"
+      ],
+      "missing": {
+        "hasPassword": false,
+        "data": null,
+        "error": null
+      },
+      "expired": {
+        "hasPassword": false,
+        "data": null,
+        "error": "expired"
+      },
+      "password_required": {
+        "hasPassword": true,
+        "data": null,
+        "error": null
+      },
+      "wrong_password": "throws Password error",
+      "valid": "returns note with attachments, references, referencedBy, account and comment/history counts"
+    },
+    "public_list": {
+      "auth": "public",
+      "route": "/v1/note/public-list",
+      "defaults": {
+        "page": 1,
+        "size": 30,
+        "searchText": ""
+      },
+      "filters": [
+        "isShare=true",
+        "sharePassword is empty",
+        "shareExpiryDate is null or in the future",
+        "optional case-insensitive content contains searchText"
+      ],
+      "ordering": [
+        "isTop desc",
+        "updatedAt desc"
+      ],
+      "recycle_behavior": "no isRecycle filter in Blinko 1.8.8 publicList"
+    },
+    "view_limit_fields": {
+      "fields": [
+        "shareMaxView",
+        "shareViewCount"
+      ],
+      "behavior": "schema fields exist but shareNote/publicDetail/publicList do not enforce, increment, or otherwise use them in Blinko 1.8.8"
+    },
+    "internal_share": "not part of P3.5 public-share scope; remains collaboration follow-up"
+  }
+}

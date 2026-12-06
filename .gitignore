@@ -1,0 +1,23 @@
+/target
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+coverage/
+*.log
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+__pycache__/
+playwright-report/
+test-results/
+
+.superpowers/
+
+# Local agent state (does not ship)
+.workbuddy/
+
+.vercel
+.env*

@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),ts=require('../web/node_modules/typescript');
+let source=fs.readFileSync(require('path').join(__dirname,'../web/src/upstream-api/notes.ts'),'utf8');
+if(process.argv.includes('--baseline')) source=source.replace('created_at_millis:epochMillis(i.createdAt),updated_at_millis:epochMillis(i.updatedAt),','');
+const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+let received,calls=0;const client={updateNote:async(id,body)=>{received=body;calls++;return{id,content:'',created_at_millis:body.created_at_millis,updated_at_millis:body.updated_at_millis}}};const result={};
+vm.runInNewContext(code,{exports:result,Date,require:n=>n==='./client'?{nativeClient:()=>client}:{toUpstreamNote:x=>x}});
+(async()=>{await result.saveNote({id:7,createdAt:new Date('2024-01-02T03:04:05.123Z'),updatedAt:'2024-02-03T04:05:06.456Z'});assert.equal(received.created_at_millis,1704164645123);assert.equal(received.updated_at_millis,1706933106456);await assert.rejects(result.saveNote({id:7,updatedAt:new Date(NaN)}),/Invalid note date/);assert.equal(calls,1);await result.saveNote({id:7,content:'x'});assert.equal(received.created_at_millis,undefined);console.log('note date facade forwards exact UTC milliseconds and rejects invalid dates before writes')})().catch(e=>{console.error(e);process.exitCode=1});

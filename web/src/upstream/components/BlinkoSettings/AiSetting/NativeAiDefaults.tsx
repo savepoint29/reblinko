@@ -1,0 +1,4 @@
+import type {AiCatalogResponse,AiModelDefaults} from '../../../../generated';
+export function NativeAiDefaults({catalog,change}:{catalog:AiCatalogResponse;change:(d:AiModelDefaults)=>void}){
+ return <fieldset className="border border-divider rounded-xl p-3 flex flex-col gap-2"><legend>Feature defaults</legend>{(['chat','writing','notes'] as const).map(f=><label key={f}>{f[0].toUpperCase()+f.slice(1)} default<select aria-label={f[0].toUpperCase()+f.slice(1)+' default'} value={catalog.defaults[f]??''} onChange={e=>change({...catalog.defaults,[f]:e.target.value||null})}><option value="">Choose model</option>{catalog.defaults[f]&&!catalog.models.some(m=>m.id===catalog.defaults[f])&&<option value={catalog.defaults[f]!} disabled>Model removed — choose another</option>}{catalog.models.map(m=><option key={m.id} value={m.id}>{m.label}{!m.enabled?' (disabled)':''}</option>)}</select></label>)}</fieldset>;
+}

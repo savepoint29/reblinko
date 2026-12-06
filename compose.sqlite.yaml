@@ -1,0 +1,58 @@
+# SQLite deployment: one process, one volume, no database service.
+#
+# Do not combine with compose.yaml. `docker compose -f compose.sqlite.yaml up`
+# replaces it entirely rather than adding to it.
+#
+# **This is a single-instance deployment.** SQLite has one writer; two containers
+# sharing the volume would corrupt it, so `--scale app=2` is not supported. A
+# deployment that needs more than one instance needs PostgreSQL.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${BLINKO_IMAGE:-reblinko:latest}
+    init: true
+    restart: unless-stopped
+    environment:
+      BLINKO_DATABASE_URL: sqlite:/data/blinko/blinko.sqlite
+      BLINKO_BIND: 0.0.0.0:3000
+      BLINKO_MODE: all
+      BLINKO_STORAGE_ROOT: /data/blinko/files
+      BLINKO_OPERATIONS_ROOT: /data/blinko/operations
+      BLINKO_PUBLIC_URL: ${BLINKO_PUBLIC_URL:-}
+      BLINKO_OAUTH_PRIVATE_ISSUERS: ${BLINKO_OAUTH_PRIVATE_ISSUERS:-}
+      BLINKO_MCP_ALLOWED_ORIGINS: ${BLINKO_MCP_ALLOWED_ORIGINS:-}
+      BLINKO_TRUSTED_PROXIES: ${BLINKO_TRUSTED_PROXIES:-}
+      BLINKO_STORAGE_MAX_BYTES: ${BLINKO_STORAGE_MAX_BYTES:-104857600}
+      BLINKO_LOG: ${BLINKO_LOG:-blinko=info,tower_http=info}
+      BLINKO_AI_ENABLED: ${BLINKO_AI_ENABLED:-false}
+      BLINKO_AI_PROTOCOL: ${BLINKO_AI_PROTOCOL:-openai-compatible}
+      BLINKO_AI_BASE_URL: ${BLINKO_AI_BASE_URL:-https://api.openai.com/v1}
+      BLINKO_AI_MODEL: ${BLINKO_AI_MODEL:-}
+      BLINKO_AI_API_KEY: ${BLINKO_AI_API_KEY:-}
+      BLINKO_AI_TIMEOUT_MS: ${BLINKO_AI_TIMEOUT_MS:-60000}
+      # One connection, because the engine serialises writers anyway. A pool here
+      # would queue threads behind the same lock and make `SQLITE_BUSY` more likely
+      # during a checkpoint, not less.
+      BLINKO_DATABASE_MAX_CONNECTIONS: 1
+    ports:
+      - "${BLINKO_HOST:-127.0.0.1}:${BLINKO_PORT:-3000}:3000"
+    volumes:
+      # One volume, not three: the database, its -wal and -shm siblings, the
+      # attachments and the operation artifacts have to survive together. Split them
+      # and a restore can pair a database with attachments from a different day.
+      - blinko_data:/data/blinko
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    # Longer than the PostgreSQL compose file on purpose: SIGTERM stops the HTTP
+    # server, then the worker finishes its current job and checkpoints the WAL. A
+    # 15 second grace period can cut that short and leave a -wal file behind - not
+    # corruption, but the next backup has to copy and checkpoint it.
+    stop_grace_period: 30s
+volumes:
+  blinko_data:

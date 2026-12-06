@@ -1,0 +1,23 @@
+[package]
+name = "migrate-blinko"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blinko-core = { path = "../../crates/blinko-core" }
+blinko-infra = { path = "../../crates/blinko-infra" }
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+uuid.workspace = true

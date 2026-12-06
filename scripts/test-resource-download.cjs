@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('../web/node_modules/typescript');
+const compile=p=>ts.transpileModule(fs.readFileSync(p,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const resolver={};vm.runInNewContext(compile('web/src/upstream-api/resource-resolver.ts'),{exports:resolver,URL,location:{origin:'http://localhost'}});
+let shared=false,deny=false,large=false,unknown=false,broken=false,mustPickFirst=false,pickerOpened=false,requests=[],filename,writes=[],closed=false,aborted=false;
+const progress=[];const context={exports:{},URL,Blob,Response,URLSearchParams,Uint8Array,DOMException,setTimeout:f=>f(),location:{origin:'http://localhost'},document:{createElement:()=>({click(){filename=this.download;}})},fetch:async(url,init)=>{if(mustPickFirst)assert.equal(pickerOpened,true,'file picker must open before network await');requests.push({url,init});if(deny)return new Response('denied',{status:403});if(broken)return new Response(new ReadableStream({pull(controller){controller.error(new Error('stream failed'))}}));return new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'application/pdf','content-disposition':"inline; filename*=UTF-8''"+encodeURIComponent('useful百分#空.pdf'),'content-length':large?String(300*1024*1024):'3'}})},require:p=>p==='./resource-resolver'?resolver:p==='./client'?{currentToken:()=> 'private-token',nativeClient:()=>({})}:{publicShareContext:()=>shared?{share_key:'test',ticket:'short-ticket'}:undefined,publicAttachmentId:()=>unknown?undefined:7}};
+vm.createContext(context);vm.runInContext(compile('web/src/upstream-api/resources.ts'),context);const api=context.exports;
+(async()=>{
+const path='/api/storage/r2/中文%20#报告.pdf';
+await api.downloadResource(path,'原始报告.pdf',{onProgress:p=>progress.push(p)});assert.equal(filename,'原始报告.pdf');assert.equal(requests[0].init.headers.Authorization,'Bearer private-token');assert.equal(requests[0].init.cache,'no-cache');assert.equal(new URL(requests[0].url,'http://localhost').searchParams.get('path'),path);assert.equal(progress.at(-1).loaded,3);
+assert.equal((await api.resourceBlob(path)).type,'application/pdf');
+shared=true;await api.downloadResource(path);assert.equal(filename,'useful百分#空.pdf');const req=requests.at(-1);assert.equal(req.init.method,'POST');assert.equal(JSON.parse(req.init.body).ticket,'short-ticket');assert.ok(!req.url.includes('ticket'));assert.ok(!JSON.stringify(req).includes('private-token'));
+unknown=true;await assert.rejects(api.downloadResource(path),/不属于/);unknown=false;shared=false;
+deny=true;await assert.rejects(api.downloadResource(path),/403/);deny=false;
+large=true;await assert.rejects(api.downloadResource(path),/大文件/);
+mustPickFirst=true;context.showSaveFilePicker=async()=>{pickerOpened=true;return({createWritable:async()=>({write:async x=>writes.push(...x),close:async()=>{closed=true},abort:async()=>{aborted=true}})});};
+await api.downloadResource(path);assert.deepEqual(writes,[1,2,3]);assert.equal(closed,true);
+deny=true;await assert.rejects(api.downloadResource(path),/403/);assert.equal(aborted,true);deny=false;
+broken=true;await assert.rejects(api.downloadResource(path),/stream failed/);assert.equal(aborted,true);broken=false;
+const before=requests.length;await api.downloadResource('https://external.example/report.pdf');assert.equal(requests.length,before);await assert.rejects(api.downloadResource('/unexpected/file'),/Unsupported/);
+console.log('Download bearer/share authorization, progress, filename, denial, bounded fallback, disk streaming/abort and external isolation passed');
+})().catch(e=>{console.error(e);process.exitCode=1});

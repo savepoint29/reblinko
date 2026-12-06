@@ -1,0 +1,6 @@
+{
+ "extends":"./tsconfig.app.json",
+ "compilerOptions":{"noImplicitAny":true,"useUnknownInCatchVariables":true},
+ "include":["src/upstream-api/**/*.ts","src/generated.ts","src/capabilities.ts"],
+ "exclude":[]
+}

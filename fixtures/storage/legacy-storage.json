@@ -1,0 +1,92 @@
+{
+  "fixture_version": 1,
+  "paths": [
+    {
+      "kind": "local",
+      "api_path": "/api/file/folder1/example.txt",
+      "storage_key": "folder1/example.txt",
+      "perfixPath": "folder1"
+    },
+    {
+      "kind": "s3",
+      "api_path": "/api/s3file/folder1/example.txt",
+      "storage_key": "folder1/example.txt",
+      "perfixPath": "folder1"
+    },
+    {
+      "kind": "folder_marker",
+      "api_path": "/api/file/folder1/.folder",
+      "storage_key": "folder1/.folder",
+      "perfixPath": "folder1"
+    }
+  ],
+  "rules": [
+    "attachments.path stores API-facing /api/file/* or /api/s3file/* paths",
+    "perfixPath is a historical misspelled field and must be preserved for compatibility",
+    "path traversal validation exists in server/lib/files.ts",
+    "P0 does not assume local and S3 are interchangeable during migration"
+  ],
+  "p4_2": {
+    "upload": "resource upload stores an object then creates an attachments row with an API-facing /api/file/* path",
+    "note_association": "notes.upsert associates supplied attachment paths to the target note without detaching omitted existing attachments",
+    "ordering": "note list/detail attachments are ordered by sortOrder asc then id asc",
+    "native_resource_api": "/api/v2/resources is authenticated; historical /api/file/* serving remains P4.3",
+    "security_hardening": "Rust requires attachment ownership when associating legacy paths to an owned note",
+    "cleanup_boundary": "durable delete compensation and orphan cleanup are deferred to P4.4"
+  },
+  "p4_3": {
+    "baseline": "Blinko 1.8.8",
+    "local_get": {
+      "route": "GET /api/file/*",
+      "query": [
+        "token",
+        "thumbnail",
+        "download"
+      ],
+      "auth": [
+        "shared-note attachments may be read without a token",
+        "temp/* requires authentication",
+        ".bko requires superadmin",
+        "private attachments require authentication"
+      ],
+      "response": [
+        "404 when local object is missing",
+        "Accept-Ranges: bytes",
+        "ETag derived from modified time and size",
+        "Cache-Control: public, max-age=3600",
+        "Range is honored with 206 only when file size is greater than 5 MiB; smaller files ignore Range and return 200",
+        "download=true sets Content-Disposition attachment"
+      ],
+      "rust_hardening": "authenticated private attachment access is restricted to attachment/note owner; upstream 1.8.8 allowed any authenticated user for unattached rows with accountId"
+    },
+    "upload": {
+      "route": "POST /api/file/upload",
+      "auth": "required",
+      "format": "multipart/form-data field=file",
+      "response": [
+        "Message",
+        "status",
+        "filePath",
+        "fileName",
+        "type",
+        "size"
+      ],
+      "memory_boundary": "Axum default multipart body limit is disabled only on the legacy upload route; the adapter accumulates chunks with the configured ObjectStorage max size as an explicit bound before passing them to the streaming storage service"
+    },
+    "delete": {
+      "route": "POST /api/file/delete",
+      "body": "attachment_path",
+      "auth": "required and owner-checked"
+    },
+    "attachment_browser": [
+      "attachments.list",
+      "attachments.createFolder",
+      "attachments.rename",
+      "attachments.move",
+      "attachments.delete",
+      "attachments.deleteMany"
+    ],
+    "s3": "/api/s3file/* remains intentionally unsupported in the P4 local-storage runtime",
+    "thumbnail": "thumbnail=true currently returns the original image bytes; Sharp-style derived thumbnails are deferred because storage/path compatibility is the P4.3 exit criterion"
+  }
+}

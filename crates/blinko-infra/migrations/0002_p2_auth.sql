@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS "accounts" (
+    "id" SERIAL PRIMARY KEY,
+    "name" VARCHAR NOT NULL DEFAULT '',
+    "nickname" VARCHAR NOT NULL DEFAULT '',
+    "password" VARCHAR NOT NULL DEFAULT '',
+    "image" VARCHAR NOT NULL DEFAULT '',
+    "apiToken" VARCHAR NOT NULL DEFAULT '',
+    "description" TEXT NOT NULL DEFAULT '',
+    "note" INTEGER NOT NULL DEFAULT 0,
+    "role" VARCHAR NOT NULL DEFAULT '',
+    "loginType" VARCHAR NOT NULL DEFAULT '',
+    "linkAccountId" INTEGER,
+    "createdAt" TIMESTAMPTZ(6) NOT NULL DEFAULT now(),
+    "updatedAt" TIMESTAMPTZ(6) NOT NULL DEFAULT now()
+);
+
+ALTER TABLE "accounts" ADD COLUMN IF NOT EXISTS "description" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "accounts" ADD COLUMN IF NOT EXISTS "loginType" VARCHAR NOT NULL DEFAULT '';
+ALTER TABLE "accounts" ADD COLUMN IF NOT EXISTS "linkAccountId" INTEGER;
+
+CREATE TABLE IF NOT EXISTS "config" (
+    "id" SERIAL PRIMARY KEY,
+    "key" VARCHAR NOT NULL DEFAULT '',
+    "config" JSON,
+    "userId" INTEGER
+);
+
+ALTER TABLE "config" ADD COLUMN IF NOT EXISTS "userId" INTEGER;

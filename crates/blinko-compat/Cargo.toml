@@ -1,0 +1,15 @@
+[package]
+name = "blinko-compat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+blinko-core = { path = "../blinko-core" }
+blinko-contract = { path = "../blinko-contract" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

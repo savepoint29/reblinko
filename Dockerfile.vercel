@@ -1,0 +1,70 @@
+#
+# Vercel-specific image. Use this when deploying to Vercel Container Functions;
+# keep ./Dockerfile for Native/Docker/P11.
+#
+# No `# syntax=` directive on purpose: this repository builds with the builtin
+# Dockerfile frontend (see the P11 build commit), and pinning an external frontend
+# image makes the build depend on pulling it.
+#
+# INVARIANT: the `web-builder` and `rust-builder` stages must stay identical to
+# ./Dockerfile. Only the runtime stage is allowed to differ (command, defaults,
+# no volumes, no healthcheck). If you change a build stage here, change it there
+# too, otherwise the two images can compile different code.
+#
+# Why a second file instead of BLINKO_MODE: a platform picks up the image's CMD,
+# and getting that wrong starts a resident Worker/Scheduler loop the platform
+# then kills forever. Baking `server` removes the footgun entirely.
+
+FROM node:24.19.0-alpine@sha256:d32cdf619f63fe0471182d08996dd516c6275bb5fd31ae06e55a570bd9e1ad43 AS web-builder
+WORKDIR /web
+COPY web/package.json web/package-lock.json web/tsconfig.json web/tsconfig.app.json web/tsconfig.facade.json web/.npmrc web/tailwind.config.cjs web/vite.config.ts web/index.html ./
+RUN --mount=type=cache,target=/root/.npm \
+    npm install --global npm@11.9.0 --no-audit --no-fund \
+    && npm ci --no-audit --no-fund
+COPY web/src ./src
+COPY web/shared ./shared
+COPY web/public ./public
+COPY clients/typescript/src /clients/typescript/src
+RUN npm run build
+
+FROM rust:1.98.1-bookworm@sha256:93ce27a88655056a51dbdd8f5f2d7ddc071c7b0070fb288a37b5a285fc83971e AS rust-builder
+# Bind the source and web output; only the finished binary enters this layer.
+# This also avoids duplicating a large toolchain layer on vfs builders.
+RUN --mount=type=bind,source=.,target=/source,ro \
+    --mount=type=bind,from=web-builder,source=/web/dist,target=/web-dist,ro \
+    --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/usr/local/cargo/git \
+    --mount=type=cache,target=/build \
+    mkdir -p /build/source/web/dist \
+    && cp -a /source/. /build/source/ \
+    && cp -a /web-dist/. /build/source/web/dist/ \
+    && cd /build/source \
+    && RUSTUP_TOOLCHAIN=1.98.1 CARGO_TARGET_DIR=/build/target cargo build --locked --release -p blinko-native --features embedded-web \
+    && cp /build/target/release/blinko-native /tmp/blinko-native
+
+FROM debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251 AS runtime
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libpcre2-8-0 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 blinko \
+    && useradd --uid 10001 --gid blinko --create-home --shell /usr/sbin/nologin blinko \
+    && find / -xdev -type f -perm /6000 -exec chmod a-s {} +
+
+COPY --from=rust-builder /tmp/blinko-native /usr/local/bin/blinko-native
+
+USER blinko
+WORKDIR /home/blinko
+# The platform filesystem is ephemeral, so scratch paths must be writable and are
+# deliberately NOT declared as volumes: attachments belong in S3/R2, configured
+# through BLINKO_STORAGE_PROFILES or the storage settings UI.
+ENV BLINKO_STORAGE_ROOT=/tmp/blinko-files \
+    BLINKO_OPERATIONS_ROOT=/tmp/blinko-operations
+
+# No EXPOSE: the platform injects PORT and routes to it, and the binary resolves
+# BLINKO_BIND > PORT > 0.0.0.0:3000. No HEALTHCHECK either: the platform probes the
+# assigned port itself, and a baked 3000 would probe the wrong one.
+#
+# No Worker or Scheduler here. Background work is not executed in this image; a
+# deployment must not claim those features work until a separate executor exists.
+STOPSIGNAL SIGTERM
+CMD ["blinko-native", "server"]

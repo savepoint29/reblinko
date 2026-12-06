@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-09-25",
+  "upstream": {
+    "repository": "blinkospace/blinko",
+    "version": "1.8.8",
+    "commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86"
+  },
+  "trpc_endpoint": "/api/trpc",
+  "direct_http": [
+    {
+      "source": "app/src/components/Auth/auth-client.ts",
+      "calls": [
+        "GET /api/auth/profile",
+        "POST /api/auth/login",
+        "POST /api/auth/verify-2fa",
+        "POST /api/auth/logout"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/UploadFile/index.tsx",
+      "calls": [
+        "POST /api/file/upload"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/Editor/editorStore.tsx",
+      "calls": [
+        "POST /api/file/upload"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/Editor/hooks/useEditor.ts",
+      "calls": [
+        "POST /api/file/upload",
+        "POST /api/file/upload-by-url"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "app/src/store/blinkoStore.tsx",
+      "calls": [
+        "notes.list",
+        "notes.upsert",
+        "notes.shareNote",
+        "notes.internalShareNote",
+        "notes.getInternalSharedUsers",
+        "users.list",
+        "notes.detail",
+        "notes.dailyReviewNoteList",
+        "notes.randomNoteList",
+        "attachments.list",
+        "tags.list",
+        "config.list",
+        "task.list",
+        "task.upsertTask"
+      ]
+    },
+    {
+      "source": "app/src/store/aiStore.tsx",
+      "calls": [
+        "conversation.detail",
+        "conversation.list",
+        "conversation.create",
+        "message.create",
+        "stream:ai.completions",
+        "ai.summarizeConversationTitle",
+        "message.delete",
+        "message.update",
+        "message.clearAfter",
+        "stream:ai.writing",
+        "ai.autoTag",
+        "ai.autoEmoji",
+        "tags.updateTagIcon"
+      ]
+    },
+    {
+      "source": "app/src/store/aiSettingStore.tsx",
+      "calls": [
+        "ai.getAllProviders",
+        "ai.getAllModels",
+        "ai.createProvider",
+        "ai.updateProvider",
+        "ai.deleteProvider",
+        "ai.createModel",
+        "ai.updateModel",
+        "ai.deleteModel",
+        "ai.createModelsFromProvider",
+        "ai.fetchProviderModels",
+        "mcpServers.list",
+        "mcpServers.connectionStatus",
+        "mcpServers.create",
+        "mcpServers.update",
+        "mcpServers.delete",
+        "mcpServers.toggle",
+        "mcpServers.testConnection",
+        "mcpServers.disconnect"
+      ]
+    },
+    {
+      "source": "app/src/store/analyticsStore.ts",
+      "calls": [
+        "analytics.dailyNoteCount",
+        "analytics.monthlyStats"
+      ]
+    },
+    {
+      "source": "app/src/store/hubStore.tsx",
+      "calls": [
+        "notes.publicList",
+        "follows.recommandList",
+        "public.siteInfo",
+        "follows.followerList",
+        "follows.followList"
+      ]
+    },
+    {
+      "source": "app/src/store/plugin/pluginManagerStore.ts",
+      "calls": [
+        "plugin.getAllPlugins",
+        "plugin.getInstalledPlugins",
+        "plugin.getPluginCssContents",
+        "plugin.saveDevPlugin",
+        "plugin.saveAdditionalDevFile",
+        "plugin.installPlugin",
+        "plugin.uninstallPlugin"
+      ]
+    },
+    {
+      "source": "app/src/store/resourceStore.tsx",
+      "calls": [
+        "attachments.move",
+        "attachments.createFolder"
+      ]
+    },
+    {
+      "source": "app/src/store/user.ts",
+      "calls": [
+        "users.detail",
+        "users.canRegister",
+        "fonts.list"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoAi/aiChatBox.tsx",
+      "calls": [
+        "conversation.toggleShare"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoAi/aiConversactionList.tsx",
+      "calls": [
+        "conversation.update",
+        "conversation.delete"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoAi/aiInput.tsx",
+      "calls": [
+        "conversation.clearMessages"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoCard/commentButton.tsx",
+      "calls": [
+        "comments.list",
+        "comments.create",
+        "comments.delete"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoMultiSelectPop/index.tsx",
+      "calls": [
+        "notes.updateMany",
+        "tags.updateTagMany",
+        "notes.deleteMany",
+        "ai.embeddingDelete"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoRightClickMenu/index.tsx",
+      "calls": [
+        "notes.trashMany",
+        "notes.deleteMany",
+        "ai.embeddingDelete",
+        "notes.relatedNotes"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoNoteHistory/NoteHistoryModal.tsx",
+      "calls": [
+        "notes.getNoteHistory",
+        "notes.detail",
+        "notes.upsert"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoNotification/index.tsx",
+      "calls": [
+        "notifications.list",
+        "notifications.unreadCount",
+        "notifications.markAsRead"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoReference/index.tsx",
+      "calls": [
+        "notes.noteReferenceList"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoResource/ResourceContextMenu.tsx",
+      "calls": [
+        "attachments.rename",
+        "attachments.delete",
+        "attachments.move"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoResource/ResourceMultiSelectpop.tsx",
+      "calls": [
+        "attachments.deleteMany"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoSettings/BasicSetting.tsx",
+      "calls": [
+        "config.update",
+        "users.genLowPermToken",
+        "users.upsertUser",
+        "users.unlinkAccount",
+        "users.regenToken",
+        "users.generate2FASecret"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoSettings/TaskSetting.tsx",
+      "calls": [
+        "config.update",
+        "aiTask.list",
+        "aiTask.toggle",
+        "aiTask.delete",
+        "aiTask.runNow",
+        "task.upsertTask"
+      ]
+    },
+    {
+      "source": "app/src/components/BlinkoSettings/ExportSetting.tsx",
+      "calls": [
+        "task.exportMarkdown"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/ImportBlinkoProgress/index.tsx",
+      "calls": [
+        "stream:task.importFromBlinko"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/ImportMemosProgress/index.tsx",
+      "calls": [
+        "stream:task.importFromMemos"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/ImportMarkdownProgress/index.tsx",
+      "calls": [
+        "stream:task.importFromMarkdown"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/RebuildEmbeddingProgress/index.tsx",
+      "calls": [
+        "ai.rebuildEmbeddingProgress",
+        "ai.rebuildEmbeddingStart",
+        "ai.rebuildEmbeddingStop"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/TagListPanel.tsx",
+      "calls": [
+        "tags.updateTagIcon",
+        "tags.updateTagName",
+        "tags.updateTagOrder",
+        "tags.deleteOnlyTag",
+        "tags.deleteTagWithAllNote"
+      ]
+    },
+    {
+      "source": "app/src/components/Common/TwoFactorModal/gen2FATokenModal.tsx",
+      "calls": [
+        "users.verify2FAToken",
+        "config.update"
+      ]
+    },
+    {
+      "source": "app/src/components/Layout/index.tsx",
+      "calls": [
+        "notes.clearRecycleBin"
+      ]
+    },
+    {
+      "source": "app/src/hooks/useDragCard.tsx",
+      "calls": [
+        "notes.updateNotesOrder"
+      ]
+    },
+    {
+      "source": "app/src/pages/review.tsx",
+      "calls": [
+        "notes.reviewNote",
+        "notes.detail",
+        "notes.deleteMany"
+      ]
+    },
+    {
+      "source": "app/src/pages/share/[id].tsx",
+      "calls": [
+        "notes.publicDetail"
+      ]
+    },
+    {
+      "source": "app/src/pages/ai-share.tsx",
+      "calls": [
+        "conversation.publicDetail"
+      ]
+    },
+    {
+      "source": "app/src/pages/signin.tsx",
+      "calls": [
+        "public.oauthProviders"
+      ]
+    },
+    {
+      "source": "app/src/pages/signup.tsx",
+      "calls": [
+        "users.register"
+      ]
+    }
+  ],
+  "note": "Map is intentionally limited to verified calls read from the frozen 1.8.8 commit; external-domain strings that matched the lexical api.* pattern were excluded."
+}

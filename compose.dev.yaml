@@ -1,0 +1,7 @@
+services:
+  app:
+    environment:
+      BLINKO_WEB_DIR: /opt/blinko/web
+    volumes:
+      - blinko_files:/data/blinko/files
+      - ./web/dist:/opt/blinko/web:ro

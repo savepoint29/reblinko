@@ -1,0 +1,42 @@
+import {lazy,Suspense,useEffect,useState} from 'react';
+import {BrowserRouter,Routes,Route,Navigate,useLocation,useNavigate} from 'react-router-dom';
+import {ThemeProvider} from 'next-themes';
+import {HeroUIProvider} from '@heroui/react';
+import {isRouteEnabled} from './capabilities';
+import {CommonLayout} from './upstream/components/Layout';
+import {AppProvider} from './upstream/store/module/AppProvider';
+import {initStore} from './upstream/store/init';
+import {BlinkoMultiSelectPop} from './upstream/components/BlinkoMultiSelectPop';
+import {LoadingPage} from './upstream/components/Common/LoadingPage';
+import {setNavigate,getTokenData} from './upstream/components/Auth/auth-client';
+import {pluginHost} from './plugins/host';
+import './upstream/lib/i18n';
+import './upstream/styles/globals.css';
+import './upstream/styles/github-markdown.css';
+import 'react-photo-view/dist/react-photo-view.css';
+const Home=lazy(()=>import('./upstream/pages/index'));
+const Signin=lazy(()=>import('./upstream/pages/signin'));
+const OAuthCallback=lazy(()=>import('./upstream/pages/oauth-callback'));
+const Signup=lazy(()=>import('./upstream/pages/signup'));
+const Resources=lazy(()=>import('./upstream/pages/resources'));
+const Review=lazy(()=>import('./upstream/pages/review'));
+const Detail=lazy(()=>import('./upstream/pages/detail'));
+const Quicknote=lazy(()=>import('./upstream/pages/quicknote'));
+const Settings=lazy(()=>import('./upstream/pages/settings'));
+const Plugin=lazy(()=>import('./upstream/pages/plugin'));
+const AI=lazy(()=>import('./upstream/pages/ai'));
+const Analytics=lazy(()=>import('./upstream/pages/analytics'));
+const Share=lazy(()=>import('./upstream/pages/share/[id]'));
+const All=lazy(()=>import('./upstream/pages/all'));
+// Register supported page loaders only. Deferred pages cannot be dynamically imported.
+const protectedPages = {'/':Home};
+function Routed(){const location=useLocation();const navigate=useNavigate();const [verifiedPath,setVerifiedPath]=useState<string|null>(null);useEffect(()=>{setNavigate(navigate)},[navigate]);
+ const enabled=isRouteEnabled(location.pathname+location.search);
+ const needsAuth=enabled && !['/signin','/signup','/oauth-callback'].includes(location.pathname) && !location.pathname.startsWith('/share/');
+ useEffect(()=>{let active=true;if(needsAuth)void getTokenData().then(session=>{if(!active)return;if(session){setVerifiedPath(location.pathname);if(session.user?.id)void pluginHost.initialize(String(session.user.id));}else{void pluginHost.reset();navigate('/signin',{replace:true});}}).catch(()=>{if(active){void pluginHost.reset();navigate('/signin',{replace:true});}});else if(location.pathname==='/signin'||location.pathname==='/signup'){void pluginHost.reset();}return()=>{active=false}},[location.pathname,needsAuth,navigate]);
+ if(!enabled)return <div role="status" className="p-6">该功能暂未开放。<button onClick={()=>navigate('/')}>返回笔记</button></div>;
+ if(needsAuth && verifiedPath!==location.pathname)return <LoadingPage/>;
+ if(location.pathname.startsWith('/share/'))return <Suspense fallback={<LoadingPage/>}><Routes><Route path='/share/:id' element={<Share/>}/></Routes></Suspense>;
+ return <CommonLayout><Suspense fallback={<LoadingPage/>}><Routes><Route path="/oauth-callback" element={<OAuthCallback/>}/><Route path="/signin" element={<Signin/>}/><Route path="/signup" element={<Signup/>}/><Route path="/" element={<Home/>}/><Route path="/resources" element={<Resources/>}/><Route path="/review" element={<Review/>}/><Route path="/detail" element={<Detail/>}/><Route path="/quicknote" element={<Quicknote/>}/><Route path="/settings" element={<Settings/>}/><Route path="/plugin" element={<Plugin/>}/><Route path="/analytics" element={<Analytics/>}/><Route path="/ai" element={<AI/>}/><Route path="/all" element={<All/>}/><Route path="*" element={<div role="status">页面尚未接入，请返回笔记。</div>}/></Routes><BlinkoMultiSelectPop/></Suspense></CommonLayout>;
+}
+export default function UpstreamEntry(){initStore();return <BrowserRouter><HeroUIProvider><ThemeProvider attribute="class" enableSystem={false}><AppProvider/><Routed/></ThemeProvider></HeroUIProvider></BrowserRouter>}

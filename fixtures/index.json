@@ -1,0 +1,37 @@
+{
+  "fixture_version": 1,
+  "upstream_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "fixtures": [
+    {
+      "name": "auth",
+      "path": "fixtures/auth/legacy-auth.json",
+      "status": "frozen-synthetic",
+      "purpose": "KDF/JWT/token-source compatibility"
+    },
+    {
+      "name": "notes",
+      "path": "fixtures/notes/legacy-notes-core.json",
+      "status": "frozen-static",
+      "purpose": "core notes state/order/history/type-sentinel compatibility"
+    },
+    {
+      "name": "storage",
+      "path": "fixtures/storage/legacy-storage.json",
+      "status": "frozen-synthetic",
+      "purpose": "/api/file, /api/s3file and perfixPath mapping"
+    },
+    {
+      "name": "webhook",
+      "path": "fixtures/webhook/legacy-webhook.json",
+      "status": "frozen-static",
+      "purpose": "exact 1.8.8 POST body/event/failure semantics"
+    },
+    {
+      "name": "mcp",
+      "path": "fixtures/mcp/legacy-mcp.json",
+      "status": "frozen-static",
+      "purpose": "transport endpoints/tool names/client transport types"
+    }
+  ],
+  "rule": "Static source contracts and synthetic vectors are frozen in P0/P2. Runtime Node-vs-Rust outputs are generated only when the corresponding Rust slice exists and cannot be reported as passed before execution."
+}

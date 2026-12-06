@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg14
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blinko}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-blinko}
+    volumes:
+      - blinko_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-blinko} -d ${POSTGRES_DB:-blinko}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${BLINKO_IMAGE:-reblinko:latest}
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      BLINKO_DATABASE_URL: postgresql://${POSTGRES_USER:-blinko}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-blinko}
+      BLINKO_BIND: 0.0.0.0:3000
+      BLINKO_STORAGE_ROOT: /data/blinko/files
+      BLINKO_OPERATIONS_ROOT: /data/blinko/operations
+      BLINKO_PUBLIC_URL: ${BLINKO_PUBLIC_URL:-}
+      BLINKO_OAUTH_PRIVATE_ISSUERS: ${BLINKO_OAUTH_PRIVATE_ISSUERS:-}
+      BLINKO_MCP_ALLOWED_ORIGINS: ${BLINKO_MCP_ALLOWED_ORIGINS:-}
+      BLINKO_TRUSTED_PROXIES: ${BLINKO_TRUSTED_PROXIES:-}
+      BLINKO_STORAGE_MAX_BYTES: ${BLINKO_STORAGE_MAX_BYTES:-104857600}
+      BLINKO_DATABASE_MAX_CONNECTIONS: ${BLINKO_DATABASE_MAX_CONNECTIONS:-10}
+      BLINKO_LOG: ${BLINKO_LOG:-blinko=info,tower_http=info}
+      BLINKO_AI_ENABLED: ${BLINKO_AI_ENABLED:-false}
+      BLINKO_AI_PROTOCOL: ${BLINKO_AI_PROTOCOL:-openai-compatible}
+      BLINKO_AI_BASE_URL: ${BLINKO_AI_BASE_URL:-https://api.openai.com/v1}
+      BLINKO_AI_MODEL: ${BLINKO_AI_MODEL:-}
+      BLINKO_AI_API_KEY: ${BLINKO_AI_API_KEY:-}
+      BLINKO_AI_TIMEOUT_MS: ${BLINKO_AI_TIMEOUT_MS:-60000}
+    ports:
+      - "${BLINKO_HOST:-127.0.0.1}:${BLINKO_PORT:-3000}:3000"
+    volumes:
+      - blinko_files:/data/blinko/files
+      - blinko_operations:/data/blinko/operations
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+    stop_grace_period: 15s
+
+
+volumes:
+  blinko_postgres:
+  blinko_files:
+  blinko_operations:

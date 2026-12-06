@@ -1,0 +1,12 @@
+import type { NoteDetailResponse, AttachmentResponse, ReferenceResponse, TagResponse, AuthUser, CommentResponse } from '../generated';
+export function toAttachment(a: AttachmentResponse) { return {id:a.id,name:a.name,path:a.path,type:a.attachment_type,size:Number(a.size), noteId:a.note_id,accountId:a.account_id,createdAt:new Date(a.created_at_millis),updatedAt:new Date(a.updated_at_millis),sortOrder:a.sort_order,metadata:a.metadata}; }
+export function toReference(r: ReferenceResponse) { return {toNoteId:r.note_id,toNote:{id:r.note_id,content:r.content}}; }
+export function toUpstreamNote(d: NoteDetailResponse) { const n=d.note; return {id:n.id,type:n.note_type,content:n.content,isArchived:n.is_archived,isRecycle:n.is_recycle,isShare:n.is_share,isTop:n.is_top,isReviewed:n.is_reviewed,shareEncryptedUrl:n.share_encrypted_url,shareExpiryDate:n.share_expiry_millis === null ? null:new Date(n.share_expiry_millis),shareMaxView:n.share_max_view,shareViewCount:n.share_view_count,metadata:n.metadata,accountId:n.account_id,sortOrder:n.sort_order,createdAt:new Date(n.created_at_millis),updatedAt:new Date(n.updated_at_millis),attachments:d.attachments.map(toAttachment),references:d.references.map(toReference),referencedBy:d.referenced_by.map(r=>({fromNoteId:r.note_id,fromNote:{id:r.note_id,content:r.content}})),_count:{comments:d.comment_count,histories:d.history_count},tags:d.tags.map(t=>({tag:toTag(t),tagId:t.id})),canEdit:d.can_edit,isInternalShared:d.is_internal_shared}; }
+export function toTag(t: TagResponse) { return {id:t.id,name:t.name,parent:t.parent,sortOrder:t.sort_order,icon:t.icon}; }
+export function toUser(u: AuthUser) { return {...u,id:String(u.id)}; }
+export type UpstreamNote = ReturnType<typeof toUpstreamNote>;
+export type UpstreamAttachment = ReturnType<typeof toAttachment>;
+export type UpstreamTag = ReturnType<typeof toTag>;
+
+export interface UpstreamComment{id:number;content:string;account:CommentResponse['account'];accountId:number|null;noteId:number;parentId:number|null;guestName:string|null;createdAt:Date;updatedAt:Date;replies:UpstreamComment[]}
+export function toComment(c:CommentResponse):UpstreamComment{return {id:c.id,content:c.content,account:c.account,accountId:c.account_id,noteId:c.note_id,parentId:c.parent_id,guestName:c.guest_name,createdAt:new Date(c.created_at_millis),updatedAt:new Date(c.updated_at_millis),replies:c.replies.map(toComment)}}

@@ -1,0 +1,263 @@
+{
+  "deferred": [
+    "legacy SSE",
+    "AI query",
+    "webSearch",
+    "webExtra",
+    "scheduled-task tools",
+    "remote MCP client"
+  ],
+  "frozen_commit": "178e4b3538a21823a50ac2481e653d56cb1ffa86",
+  "intentional_changes": [
+    "Bearer only; reject query tokens and credential/identity tool arguments",
+    "No forged superadmin; owned notes and verified token permissions",
+    "bounded inputs; atomic batch recycle; sanitized errors and note projections",
+    "UTC calendar day ranges"
+  ],
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Search your own notes. AI query is unavailable in P8.1; days use UTC calendar dates.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "maximum": 36500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "hasTodo": {
+            "default": false,
+            "type": "boolean"
+          },
+          "isArchived": {
+            "default": false,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isRecycle": {
+            "default": false,
+            "type": "boolean"
+          },
+          "isUseAiQuery": {
+            "default": false,
+            "type": "boolean"
+          },
+          "orderBy": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "maximum": 1000000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "searchText": {
+            "default": "",
+            "maxLength": 4096,
+            "type": "string"
+          },
+          "size": {
+            "default": 30,
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "type": {
+            "default": -1,
+            "enum": [
+              -1,
+              0,
+              1,
+              2
+            ],
+            "type": "integer"
+          },
+          "withFile": {
+            "default": false,
+            "type": "boolean"
+          },
+          "withLink": {
+            "default": false,
+            "type": "boolean"
+          },
+          "withoutTag": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "searchBlinko"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a note in your account (the frozen name does not imply update).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 32768,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "default": "blinko",
+            "description": "note/1 => note, todo/2 => todo, other values => blinko",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "name": "upsertBlinko"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Update an owned note's content/type. Optional state flags are ignored, matching Blinko 1.8.8.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 32768,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "isArchived": {
+            "default": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isRecycle": {
+            "default": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isShare": {
+            "default": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "isTop": {
+            "default": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "type": {
+            "default": "blinko",
+            "description": "note/1 => note, todo/2 => todo, other values => blinko",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "content"
+        ],
+        "type": "object"
+      },
+      "name": "updateBlinko"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Atomically move 1..50 owned notes to the recycle bin; no physical deletion.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ids": {
+            "items": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object"
+      },
+      "name": "deleteBlinko"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a comment on an owned note.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 32768,
+            "minLength": 1,
+            "type": "string"
+          },
+          "guestName": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "noteId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "content",
+          "noteId"
+        ],
+        "type": "object"
+      },
+      "name": "createComment"
+    }
+  ],
+  "transport": "streamable-http-json"
+}
