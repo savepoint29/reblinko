@@ -18,7 +18,9 @@ if ! curl -fsS http://127.0.0.1:9000/minio/health/ready >/dev/null 2>&1; then
   curl -fsS http://127.0.0.1:9000/minio/health/ready >/dev/null
 fi
 if [[ ! -x "$test_tools/python/bin/python" ]]; then python3 -m venv "$test_tools/python"; fi
-"$test_tools/python/bin/python" -m pip install boto3==1.43.111 --disable-pip-version-check
+if ! "$test_tools/python/bin/python" -c "import boto3" >/dev/null 2>&1; then
+  "$test_tools/python/bin/python" -m pip install boto3==1.43.111 --disable-pip-version-check
+fi
 "$test_tools/python/bin/python" - <<'PY'
 import os,boto3
 for key in ('AWS_PROFILE','AWS_DEFAULT_PROFILE'):os.environ.pop(key,None)

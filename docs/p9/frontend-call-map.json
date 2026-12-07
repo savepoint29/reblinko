@@ -1,6 +1,6 @@
 {
   "scope": "Source call inventory, including preserved dormant modules and rollback shell. Typed facade targets require capability/reachability review; counts do not prove enabled-page parity. Dynamic transport and historical clients require review",
-  "baseline": "p0/frontend-call-map.json (immutable upstream inventory)",
+  "baseline": "native /api/v2 contract",
   "calls": [
     {
       "file": "web/src/App.tsx",

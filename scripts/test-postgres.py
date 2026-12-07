@@ -53,8 +53,11 @@ for package, directory in [('blinko-infra', 'crates/blinko-infra/tests'),
                 test_env.update(BLINKO_PUBLIC_URL='http://127.0.0.1:3000',
                                 BLINKO_OAUTH_PRIVATE_ISSUERS='http://127.0.0.1:41027/application/o/notes/')
             print(f'PostgreSQL isolated suite: {package}/{source.stem}', flush=True)
-            command = ['cargo', 'test', '--locked', '--release', '-p', package,
-                       '--test', source.stem, '--', '--ignored', '--test-threads=1']
+            profile = os.environ.get('BLINKO_TEST_PROFILE', 'release').strip().lower()
+            command = ['cargo', 'test', '--locked']
+            if profile != 'dev':
+                command.append('--release')
+            command.extend(['-p', package, '--test', source.stem, '--', '--ignored', '--test-threads=1'])
             if source.stem in ('p2_direct_upload', 'p2_transfer_jobs'):
                 test_tools = pathlib.Path(os.environ.get('BLINKO_TEST_TOOLS_ROOT', '/tmp/blinko-p10-test-tools'))
                 test_python = os.environ.get('BLINKO_S3_TEST_PYTHON', str(test_tools / 'python/bin/python'))

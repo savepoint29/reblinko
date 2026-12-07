@@ -10,7 +10,6 @@ python3 scripts/check-invariants.py
 python3 scripts/test-generated-client.py
 python3 scripts/test-postgres-runner.py
 cargo fmt --all -- --check
-cargo check --locked --release --workspace --all-targets
 cargo clippy --locked --release --workspace --all-targets -- -D warnings
 cargo test --locked --release --workspace --all-targets
 python3 scripts/test-postgres.py

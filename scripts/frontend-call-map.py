@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventory the bundled frontend; frozen p0 inventory remains unchanged."""
+"""Inventory API call sites in the bundled frontend."""
 import argparse
 import json
 import re
@@ -21,7 +21,7 @@ for path in sorted((root / 'web/src').rglob('*')):
                           'kind': 'native-client' if method else 'typed-facade' if domain else 'legacy',
                           'target': method or (domain + '.' + facade_method if domain else None) or route or ('/api/trpc/' + procedure)})
 result = {'scope': 'Source call inventory, including preserved dormant modules and rollback shell. Typed facade targets require capability/reachability review; counts do not prove enabled-page parity. Dynamic transport and historical clients require review',
-          'baseline': 'p0/frontend-call-map.json (immutable upstream inventory)',
+          'baseline': 'native /api/v2 contract',
           'calls': calls}
 output = root / 'docs/p9/frontend-call-map.json'
 rendered = json.dumps(result, indent=2) + '\n'
