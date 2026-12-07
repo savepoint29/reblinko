@@ -1,17 +1,58 @@
 #!/usr/bin/env python3
+"""Enforce crate dependency boundaries and unsafe_code=forbid across the workspace."""
 from pathlib import Path
 import sys
 import tomllib
 
 RULES = {
-    "crates/blinko-core/Cargo.toml": {"blinko-contract","blinko-infra","blinko-compat","blinko-native","reqwest","axum","sqlx"},
-    "crates/blinko-contract/Cargo.toml": {"blinko-core","blinko-infra","blinko-compat","blinko-native"},
-    "crates/blinko-infra/Cargo.toml": {"blinko-compat","blinko-native"},
+    "crates/blinko-core/Cargo.toml": {
+        "blinko-contract",
+        "blinko-infra",
+        "blinko-compat",
+        "blinko-native",
+        "reqwest",
+        "axum",
+        "sqlx",
+        "object_store",
+        "rusqlite",
+        "libsqlite3-sys",
+    },
+    "crates/blinko-contract/Cargo.toml": {
+        "blinko-core",
+        "blinko-infra",
+        "blinko-compat",
+        "blinko-native",
+        "sqlx",
+        "axum",
+        "reqwest",
+    },
+    "crates/blinko-infra/Cargo.toml": {
+        "blinko-compat",
+        "blinko-native",
+    },
+    "crates/blinko-compat/Cargo.toml": {
+        "blinko-infra",
+        "blinko-native",
+        "sqlx",
+        "axum",
+        "reqwest",
+        "object_store",
+    },
 }
 
 violations = []
 workspace = tomllib.loads(Path("Cargo.toml").read_text(encoding="utf-8"))
 workspace_dependencies = workspace.get("workspace", {}).get("dependencies", {})
+
+unsafe_lint = (
+    workspace.get("workspace", {})
+    .get("lints", {})
+    .get("rust", {})
+    .get("unsafe_code")
+)
+if unsafe_lint != "forbid":
+    violations.append('Cargo.toml: [workspace.lints.rust] unsafe_code must be "forbid"')
+
 for manifest_name, forbidden in RULES.items():
     manifest = tomllib.loads(Path(manifest_name).read_text(encoding="utf-8"))
     dependencies = {}

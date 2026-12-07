@@ -761,3 +761,50 @@ pub const PLUGIN_DOCUMENTS_SLICE: &[&str] = &[
     PLUGIN_DOCUMENTS_TABLE,
     PLUGIN_DOCUMENTS_ACCOUNT_PLUGIN_INDEX,
 ];
+
+#[cfg(test)]
+mod tests {
+    use std::collections::{HashMap, HashSet};
+
+    use super::*;
+
+    #[test]
+    fn migrations_are_strictly_monotonic_and_each_table_has_one_ddl() {
+        let mut seen_names = HashSet::new();
+        let mut table_ddls: HashMap<String, &str> = HashMap::new();
+
+        for (idx, m) in MIGRATIONS.iter().enumerate() {
+            assert_eq!(
+                m.version,
+                (idx + 1) as i64,
+                "SQLite migration version must be contiguous 1..=N"
+            );
+            assert!(!m.name.is_empty(), "migration name must not be empty");
+            assert!(
+                seen_names.insert(m.name),
+                "duplicate SQLite migration name: {}",
+                m.name
+            );
+            assert!(
+                !m.statements.is_empty(),
+                "migration {} has no statements",
+                m.name
+            );
+
+            for stmt in m.statements {
+                let trimmed = stmt.trim();
+                if let Some(rest) = trimmed.strip_prefix("CREATE TABLE IF NOT EXISTS \"")
+                    && let Some(end_quote) = rest.find('"')
+                {
+                    let table = rest[..end_quote].to_owned();
+                    if let Some(prev) = table_ddls.insert(table.clone(), trimmed) {
+                        assert_eq!(
+                            prev, trimmed,
+                            "SQLite table \"{table}\" declared with conflicting DDL across migrations"
+                        );
+                    }
+                }
+            }
+        }
+    }
+}

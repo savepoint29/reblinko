@@ -13,14 +13,13 @@ use blinko_contract::api::{
     UpsertPluginDocumentRequest,
 };
 use blinko_core::{
-    RequestContext,
     application::plugins::{PluginDocumentRepository, PluginService},
     domain::plugin::PluginDocument,
 };
 use blinko_infra::plugins::{PostgresPluginDocumentRepository, SqlitePluginDocumentRepository};
 use serde::Deserialize;
 
-use crate::{ApiError, AppState, database_handle::DatabaseHandle};
+use crate::{ApiError, AppState, AuthenticatedContext, database_handle::DatabaseHandle};
 
 pub(crate) fn router(database: DatabaseHandle) -> Router<AppState> {
     let repo: Arc<dyn PluginDocumentRepository> = match database {
@@ -59,7 +58,7 @@ fn to_response(doc: PluginDocument) -> PluginDocumentResponse {
 }
 
 async fn list_documents(
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Extension(service): Extension<Arc<PluginService>>,
     Query(query): Query<ListPluginDocumentsQuery>,
 ) -> Result<Json<PluginDocumentListResponse>, ApiError> {
@@ -77,7 +76,7 @@ async fn list_documents(
 }
 
 async fn get_document(
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Extension(service): Extension<Arc<PluginService>>,
     Path((plugin_id, doc_key)): Path<(String, String)>,
 ) -> Result<Json<PluginDocumentResponse>, ApiError> {
@@ -86,7 +85,7 @@ async fn get_document(
 }
 
 async fn upsert_document(
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Extension(service): Extension<Arc<PluginService>>,
     Path((plugin_id, doc_key)): Path<(String, String)>,
     Json(request): Json<UpsertPluginDocumentRequest>,
@@ -98,7 +97,7 @@ async fn upsert_document(
 }
 
 async fn delete_document(
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Extension(service): Extension<Arc<PluginService>>,
     Path((plugin_id, doc_key)): Path<(String, String)>,
 ) -> Result<StatusCode, ApiError> {
@@ -107,7 +106,7 @@ async fn delete_document(
 }
 
 async fn delete_plugin_documents(
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Extension(service): Extension<Arc<PluginService>>,
     Path(plugin_id): Path<String>,
 ) -> Result<StatusCode, ApiError> {

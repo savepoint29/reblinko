@@ -6,12 +6,9 @@ cd "$(dirname "$0")/.."
 # Start the isolated server with scripts/start-test-s3.sh before this gate.
 curl -fsS http://127.0.0.1:9000/minio/health/ready >/dev/null
 export BLINKO_STORAGE_RESTORE_PROFILES='[{"id":"legacy","endpoint":"http://127.0.0.1:9000","bucket":"blinko-p10-restore","region":"us-east-1","access_key_id":"minioadmin","secret_access_key":"minioadmin","r2":false}]'
-python3 scripts/check-dependency-boundaries.py
-python3 scripts/check-dockerfile-parity.py
-python3 scripts/generate-ts-client.py --check
+python3 scripts/check-invariants.py
 python3 scripts/test-generated-client.py
 python3 scripts/test-postgres-runner.py
-python3 scripts/frontend-call-map.py --check --require-native
 cargo fmt --all -- --check
 cargo check --locked --release --workspace --all-targets
 cargo clippy --locked --release --workspace --all-targets -- -D warnings
