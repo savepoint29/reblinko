@@ -6,6 +6,12 @@ on:
     paths-ignore:
       - 'docs/**'
       - '*.md'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
 
 concurrency:
@@ -13,6 +19,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect Docker Changes
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+      contents: read
+    outputs:
+      docker: ${{ steps.detect.outputs.docker }}
+    steps:
+      - name: Determine whether Docker Alpha smoke is needed
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "docker=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if gh api "repos/${REPO}/pulls/${PR_NUMBER}/files" --paginate --jq '.[].filename' \
+            | grep -Eq '^(Dockerfile(\..+)?|compose(\..+)?\.ya?ml|Cargo\.lock|scripts/docker-alpha-smoke\.sh)$'; then
+            echo "docker=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docker=false" >> "$GITHUB_OUTPUT"
+          fi
+
   invariants-and-web:
     name: Invariants & Web
     runs-on: ubuntu-24.04
@@ -99,39 +133,31 @@ jobs:
           cache: false
       - name: Start isolated pinned MinIO S3 prerequisites
         run: bash scripts/start-test-s3.sh
-      - name: Rust format, clippy, unit/integration & PostgreSQL suites
+      - name: Rust format, clippy, unit/integration & parallel PostgreSQL suites
         env:
           BLINKO_STORAGE_RESTORE_PROFILES: '[{"id":"legacy","endpoint":"http://127.0.0.1:9000","bucket":"blinko-p10-restore","region":"us-east-1","access_key_id":"minioadmin","secret_access_key":"minioadmin","r2":false}]'
         run: |
           cargo fmt --all -- --check
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace --all-targets
-          python3 scripts/test-postgres.py
+          python3 scripts/test-postgres.py --jobs 4
 
   docker-alpha:
     name: Docker Alpha Build & Smoke
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
     runs-on: ubuntu-24.04
     env:
       POSTGRES_PASSWORD: blinko-ci-password
       BLINKO_STORAGE_MAX_BYTES: '64'
-      BLINKO_IMAGE: reblinko:latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate Compose
         run: docker compose config
-      - uses: docker/setup-buildx-action@v3
-      - name: Build Docker image (with GHA BuildKit cache)
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: Dockerfile
-          push: false
-          load: true
-          tags: reblinko:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Clean Docker build
+        run: docker compose build
       - name: Start Docker Alpha
-        run: docker compose up -d --no-build
+        run: docker compose up -d
       - name: Docker Alpha smoke
         run: bash scripts/docker-alpha-smoke.sh
       - name: Docker diagnostics
