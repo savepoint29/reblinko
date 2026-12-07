@@ -75,8 +75,8 @@ pub mod webhook;
 use axum::{
     Json, Router,
     body::Body,
-    extract::{Extension, Path, Query, Request, State},
-    http::{HeaderMap, HeaderValue, StatusCode, header},
+    extract::{Extension, FromRequestParts, Path, Query, Request, State},
+    http::{HeaderMap, HeaderValue, StatusCode, header, request::Parts},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -684,7 +684,7 @@ async fn webhook_status(
 
 async fn update_webhook(
     State(state): State<AppState>,
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Json(request): Json<UpdateWebhookConfigRequest>,
 ) -> Result<Json<WebhookConfigResponse>, ApiError> {
     require_superadmin(&context)?;
@@ -743,7 +743,7 @@ async fn get_note(
 
 async fn create_note(
     State(state): State<AppState>,
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Json(request): Json<CreateNoteRequest>,
 ) -> Result<(StatusCode, Json<NoteResponse>), ApiError> {
     let account_id = authenticated_account_id(&context)?;
@@ -773,7 +773,7 @@ async fn create_note(
 
 async fn update_note(
     State(state): State<AppState>,
-    Extension(context): Extension<RequestContext>,
+    AuthenticatedContext(context): AuthenticatedContext,
     Path(note_id): Path<i64>,
     Json(request): Json<UpdateNoteRequest>,
 ) -> Result<Json<NoteResponse>, ApiError> {
@@ -953,6 +953,27 @@ fn require_superadmin(context: &RequestContext) -> Result<(), AppError> {
         return Err(AppError::Forbidden("superadmin role required".to_owned()));
     }
     Ok(())
+}
+
+/// Extracts an authenticated [`RequestContext`] during request-parts extraction,
+/// before body extractors such as `axum::Json` run, so unauthenticated requests
+/// fail with `401 Unauthorized` even when the body or `Content-Type` is malformed.
+pub(crate) struct AuthenticatedContext(pub(crate) RequestContext);
+
+impl<S: Send + Sync> FromRequestParts<S> for AuthenticatedContext {
+    type Rejection = ApiError;
+
+    async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
+        let context = parts
+            .extensions
+            .get::<RequestContext>()
+            .cloned()
+            .ok_or_else(|| AppError::Unauthorized("authentication required".to_owned()))?;
+        if context.actor.is_none() {
+            return Err(AppError::Unauthorized("authentication required".to_owned()).into());
+        }
+        Ok(Self(context))
+    }
 }
 
 fn authenticated_account_id(context: &RequestContext) -> Result<i64, AppError> {

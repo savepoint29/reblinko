@@ -83,9 +83,7 @@ Please keep the workspace boundaries intact:
 ### Rust & Contract Gates
 
 ```bash
-python3 scripts/check-dependency-boundaries.py
-python3 scripts/check-dockerfile-parity.py
-python3 scripts/generate-ts-client.py --check
+python3 scripts/check-invariants.py
 python3 scripts/test-generated-client.py
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings

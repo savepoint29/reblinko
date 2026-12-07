@@ -356,6 +356,66 @@ async fn sqlite_plugin_documents_http_api() {
 }
 
 #[tokio::test]
+async fn unauthenticated_malformed_json_returns_401_before_body_parse() {
+    let dir = std::env::temp_dir().join(format!("blinko-auth-order-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let (app, _database, _auth) = build_app(
+        format!("sqlite:{}", dir.join("test.db").display()),
+        dir.join("files"),
+    )
+    .await;
+
+    let cases = [
+        (
+            Method::PUT,
+            "/api/v2/plugins/blinko.word-stats/documents/settings",
+            None,
+            Body::empty(),
+        ),
+        (
+            Method::PUT,
+            "/api/v2/plugins/blinko.word-stats/documents/settings",
+            Some("application/json"),
+            Body::from("{not-json"),
+        ),
+        (
+            Method::POST,
+            "/api/v2/notes",
+            None,
+            Body::from("plain text"),
+        ),
+        (
+            Method::POST,
+            "/api/v2/notes",
+            Some("application/json"),
+            Body::from("{}"),
+        ),
+        (
+            Method::PATCH,
+            "/api/v2/notes/1",
+            Some("application/json"),
+            Body::from("{invalid"),
+        ),
+        (Method::PUT, "/api/v2/webhooks/config", None, Body::empty()),
+    ];
+
+    for (method, uri, content_type, body) in cases {
+        let mut req = Request::builder().method(method.clone()).uri(uri);
+        if let Some(ct) = content_type {
+            req = req.header(header::CONTENT_TYPE, ct);
+        }
+        let resp = app.clone().oneshot(req.body(body).unwrap()).await.unwrap();
+        assert_eq!(
+            resp.status(),
+            StatusCode::UNAUTHORIZED,
+            "expected 401 before body parse for {method} {uri} (content-type={content_type:?})"
+        );
+    }
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[tokio::test]
 #[ignore = "requires isolated PostgreSQL database"]
 async fn postgres_plugin_documents_http_api() {
     let url = std::env::var("TEST_DATABASE_URL").expect("TEST_DATABASE_URL must be set");

@@ -18,6 +18,4 @@
 
 ## Checklist
 
-- [ ] No new dependencies from `blinko-core` to `blinko-infra` or `blinko-compat`
-- [ ] Additive SQL migrations (PostgreSQL + SQLite) & snapshot table classification updated (if schema changed)
-- [ ] `openapi.json` and generated TypeScript clients updated (if `/api/v2/*` contract changed)
+- [ ] `python3 scripts/check-invariants.py` passes (dependency boundaries, migration lock, SQLite dialect, repo hygiene, generated TS client)

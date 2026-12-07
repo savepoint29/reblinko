@@ -6,6 +6,12 @@ on:
     paths-ignore:
       - 'docs/**'
       - '*.md'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   workflow_dispatch:
 
 concurrency:
@@ -13,7 +19,74 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  local-regression:
+  changes:
+    name: Detect Docker Changes
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+      contents: read
+    outputs:
+      docker: ${{ steps.detect.outputs.docker }}
+    steps:
+      - name: Determine whether Docker Alpha smoke is needed
+        id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "docker=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if gh api "repos/${REPO}/pulls/${PR_NUMBER}/files" --paginate --jq '.[].filename' \
+            | grep -Eq '^(Dockerfile(\..+)?|compose(\..+)?\.ya?ml|Cargo\.lock|scripts/docker-alpha-smoke\.sh)$'; then
+            echo "docker=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docker=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  invariants-and-web:
+    name: Invariants & Web
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repository & contract invariants
+        run: |
+          python3 scripts/check-invariants.py
+          python3 scripts/test-generated-client.py
+          python3 scripts/test-postgres-runner.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies & run frontend checks
+        run: |
+          npm ci --prefix web --no-audit --no-fund
+          npm run check:facade --prefix web
+          bash scripts/test-ai-streams.sh
+          node scripts/test-front-capabilities.cjs
+          node scripts/test-upstream-facade.cjs
+          node scripts/test-upstream-save.cjs
+          node scripts/test-p95-mcp-facade.cjs
+          node scripts/test-p95-data-operations.cjs
+          node scripts/test-p95-note-dates.cjs
+          node scripts/test-p95-resource-paths.cjs
+          node scripts/test-resource-resolver.cjs
+          node scripts/test-resource-download.cjs
+          node scripts/test-catalog-hast.cjs
+          node scripts/test-media-pool.cjs
+          node scripts/test-media-lifecycle.cjs
+          node scripts/test-renewable-media.cjs
+          node scripts/test-p95-shared-note-actions.cjs
+          node scripts/test-plugin-host.cjs
+          node scripts/test-plugin-themes.cjs
+          npm run build --prefix web
+
+  rust-regression:
+    name: Rust & PostgreSQL Regression
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -33,32 +106,46 @@ jobs:
       TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/blinko_test
       BLINKO_PG_DUMP: /usr/lib/postgresql/16/bin/pg_dump
       BLINKO_PG_RESTORE: /usr/lib/postgresql/16/bin/pg_restore
+      BLINKO_TEST_PROFILE: dev
       CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.98.1
           components: rustfmt, clippy
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24.19.0
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-      - name: Fixed npm version
-        run: npm install --global npm@11.9.0 --no-audit --no-fund
+      - uses: Swatinem/rust-cache@v2
       - name: PostgreSQL backup/restore clients
-        run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client-16
+      - name: Cache pinned MinIO & boto3 test tools
+        id: minio-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/blinko-p10-test-tools/bin
+            /tmp/blinko-p10-test-tools/python
+          key: minio-tools-v1-${{ runner.os }}-${{ hashFiles('scripts/start-test-s3.sh') }}
       - uses: actions/setup-go@v5
+        if: steps.minio-cache.outputs.cache-hit != 'true'
         with:
           go-version: 1.24.2
           cache: false
-      - name: Isolated pinned MinIO S3 contract prerequisites
+      - name: Start isolated pinned MinIO S3 prerequisites
         run: bash scripts/start-test-s3.sh
-      - name: Full local gate with independent source and restore databases per suite
-        run: bash scripts/verify-local.sh
+      - name: Rust format, clippy, unit/integration & parallel PostgreSQL suites
+        env:
+          BLINKO_STORAGE_RESTORE_PROFILES: '[{"id":"legacy","endpoint":"http://127.0.0.1:9000","bucket":"blinko-p10-restore","region":"us-east-1","access_key_id":"minioadmin","secret_access_key":"minioadmin","r2":false}]'
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --workspace --all-targets
+          python3 scripts/test-postgres.py --jobs 4
 
   docker-alpha:
+    name: Docker Alpha Build & Smoke
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
     runs-on: ubuntu-24.04
     env:
       POSTGRES_PASSWORD: blinko-ci-password
